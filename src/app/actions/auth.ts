@@ -65,6 +65,45 @@ export async function registerAction(_prev: FormState, formData: FormData): Prom
   }
 
   const supabase = await createClient();
+
+  // Primary path: email-free registration (account is confirmed, profile is pending approval).
+  const { data: result, error: rpcError } = await supabase.rpc("register_member", {
+    p_email: parsed.data.email,
+    p_password: parsed.data.password,
+    p_full_name: parsed.data.full_name,
+    p_client_key: ip,
+  });
+
+  if (!rpcError) {
+    switch (result) {
+      case "ok": {
+        const { error: signInError } = await supabase.auth.signInWithPassword({
+          email: parsed.data.email,
+          password: parsed.data.password,
+        });
+        if (signInError) {
+          return { success: "Account created. Sign in as a team member — an admin will approve you shortly." };
+        }
+        redirect("/pending");
+      }
+      case "exists":
+        return { fieldErrors: { email: "An account with this email already exists. Try logging in." }, values };
+      case "weak_password":
+        return { fieldErrors: { password: "Use 8–72 characters with at least one letter and one number." }, values };
+      case "invalid_email":
+        return { fieldErrors: { email: "Enter a valid email address" }, values };
+      case "invalid_name":
+        return { fieldErrors: { full_name: "Enter your full name" }, values };
+      case "rate_limited":
+        return { error: "Too many registration attempts. Please try again later.", values };
+      default:
+        console.error("[register] unexpected result", result);
+        return { error: "We couldn't create your account. Please try again.", values };
+    }
+  }
+
+  // Fallback (function not deployed yet): standard Supabase sign-up.
+  console.error("[register] rpc failed, falling back to signUp:", rpcError.code, rpcError.message);
   const site = await siteOrigin();
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
@@ -87,7 +126,7 @@ export async function registerAction(_prev: FormState, formData: FormData): Prom
       return { error: "New registrations are currently turned off. Please contact the admin.", values };
     }
     if (/error sending|sending confirmation|smtp/i.test(error.message)) {
-      return { error: "Your account couldn't be created because the confirmation email failed to send. Please ask the admin to turn off email confirmation.", values };
+      return { error: "Your account couldn't be created because the confirmation email failed to send. Please contact the admin.", values };
     }
     console.error("[register]", error.status, error.name, error.message);
     return { error: `We couldn't create your account (${error.message || error.name}). Please try again.`, values };
