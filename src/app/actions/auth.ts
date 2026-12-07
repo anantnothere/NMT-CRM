@@ -1,5 +1,6 @@
 "use server";
 
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
@@ -24,6 +25,14 @@ function fieldErrors(issues: { path: PropertyKey[]; message: string }[]) {
 function safeNext(next: FormDataEntryValue | null) {
   const n = typeof next === "string" ? next : "";
   return n.startsWith("/") && !n.startsWith("//") && !n.startsWith("/\\") ? n : "/dashboard";
+}
+
+async function siteOrigin() {
+  const env = (process.env.NEXT_PUBLIC_SITE_URL ?? "").trim().replace(/\/+$/, "");
+  if (env) return env;
+  const h = await headers();
+  const host = h.get("x-forwarded-host") ?? h.get("host");
+  return host ? `${h.get("x-forwarded-proto") ?? "https"}://${host}` : "";
 }
 
 function allowedDomain(email: string) {
@@ -56,7 +65,7 @@ export async function registerAction(_prev: FormState, formData: FormData): Prom
   }
 
   const supabase = await createClient();
-  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+  const site = await siteOrigin();
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
@@ -71,9 +80,17 @@ export async function registerAction(_prev: FormState, formData: FormData): Prom
       return { fieldErrors: { email: "An account with this email already exists. Try logging in." }, values };
     }
     if (/password/i.test(error.message)) return { fieldErrors: { password: error.message }, values };
-    if (error.status === 429) return { error: "Too many attempts. Please wait a minute and try again.", values };
-    console.error("[register]", error.message);
-    return { error: "We couldn't create your account. Please try again.", values };
+    if (error.status === 429 || /rate limit/i.test(error.message)) {
+      return { error: "Too many sign-up emails were sent recently. Please wait a few minutes and try again.", values };
+    }
+    if (/signups? not allowed|disabled/i.test(error.message)) {
+      return { error: "New registrations are currently turned off. Please contact the admin.", values };
+    }
+    if (/error sending|sending confirmation|smtp/i.test(error.message)) {
+      return { error: "Your account couldn't be created because the confirmation email failed to send. Please ask the admin to turn off email confirmation.", values };
+    }
+    console.error("[register]", error.status, error.name, error.message);
+    return { error: `We couldn't create your account (${error.message || error.name}). Please try again.`, values };
   }
 
   if (data.session) redirect("/pending");
@@ -104,6 +121,10 @@ export async function loginAction(_prev: FormState, formData: FormData): Promise
   if (error || !data.user) {
     if (error && /email not confirmed/i.test(error.message)) {
       return { error: "Please confirm your email address first — check your inbox for the link.", values };
+    }
+    if (error && (error.status === 0 || error.status === undefined || error.status >= 500 || /fetch/i.test(error.message))) {
+      console.error("[login]", error.status, error.name, error.message);
+      return { error: "Couldn't reach the sign-in service. Please try again in a moment.", values };
     }
     return { error: "Invalid email or password.", values };
   }
