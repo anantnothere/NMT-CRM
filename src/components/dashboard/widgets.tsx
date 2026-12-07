@@ -1,11 +1,8 @@
 import Link from "next/link";
 import {
-  AlertCircle,
   ArrowRight,
   CalendarCheck2,
   CalendarClock,
-  CalendarDays,
-  CircleDashed,
   MessageSquareText,
   Pencil,
   Phone,
@@ -13,56 +10,36 @@ import {
   Plus,
   RefreshCcw,
   Share2,
-  ThumbsDown,
-  Trophy,
   Upload,
   UserCheck,
-  UsersRound,
-  PauseCircle,
-  Sparkles,
 } from "lucide-react";
 import { Card, CardHeader, EmptyState } from "@/components/ui/card";
 import { StatusBadge } from "@/components/contacts/status";
 import { relativeTime } from "@/lib/dates";
-import { STATUS_META } from "@/lib/status";
 import type { ActivityRow, Stats } from "@/lib/types";
 import { cn, pct } from "@/lib/utils";
 
+/** Six figures on one surface separated by hairlines. Numbers carry the page; no decorative icons. */
 export function KpiCards({ stats, href = "/contacts" }: { stats: Stats; href?: string }) {
   const t = stats.total;
   const contacted = t - stats.not_contacted;
   const items = [
-    { label: "Total Contacts", value: t, icon: UsersRound, tone: "bg-soft text-primary", sub: `${pct(contacted, t)}% contacted`, status: null },
-    { label: "Yet to Contact", value: stats.not_contacted, icon: CircleDashed, tone: "bg-slate-100 text-slate-600", sub: `${pct(stats.not_contacted, t)}% of total`, status: "not_contacted" },
-    { label: "Positive Leads", value: stats.positive, icon: Sparkles, tone: "bg-emerald-50 text-emerald-600", sub: `${pct(stats.positive, contacted)}% of contacted`, status: "positive" },
-    { label: "On Hold", value: stats.on_hold, icon: PauseCircle, tone: "bg-amber-50 text-amber-600", sub: `${pct(stats.on_hold, contacted)}% of contacted`, status: "on_hold" },
-    { label: "Rejected", value: stats.rejected, icon: ThumbsDown, tone: "bg-red-50 text-red-600", sub: `${pct(stats.rejected, contacted)}% of contacted`, status: "rejected" },
-    {
-      label: "Sponsorships Confirmed",
-      value: stats.sponsored,
-      icon: Trophy,
-      tone: "bg-blue-600 text-white",
-      sub: `${pct(stats.sponsored, contacted)}% conversion`,
-      status: "sponsored",
-    },
+    { label: "Total contacts", value: t, sub: `${pct(contacted, t)}% contacted`, status: null },
+    { label: "Yet to contact", value: stats.not_contacted, sub: `${pct(stats.not_contacted, t)}% of total`, status: "not_contacted" },
+    { label: "Positive leads", value: stats.positive, sub: `${pct(stats.positive, contacted)}% of contacted`, status: "positive" },
+    { label: "On hold", value: stats.on_hold, sub: `${pct(stats.on_hold, contacted)}% of contacted`, status: "on_hold" },
+    { label: "Rejected", value: stats.rejected, sub: `${pct(stats.rejected, contacted)}% of contacted`, status: "rejected" },
+    { label: "Sponsorships confirmed", value: stats.sponsored, sub: `${pct(stats.sponsored, contacted)}% conversion`, status: "sponsored" },
   ];
   return (
-    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-6">
-      {items.map(({ label, value, icon: Icon, tone, sub, status }) => (
-        <Link
-          key={label}
-          href={status ? `${href}?status=${status}` : href}
-          className="group rounded-2xl border border-line bg-white p-4 shadow-card transition-all hover:-translate-y-px hover:border-blue-200"
-        >
-          <div className="flex items-start justify-between">
-            <span className={cn("flex h-9 w-9 items-center justify-center rounded-[10px]", tone)}>
-              <Icon className="h-[18px] w-[18px]" />
-            </span>
-            <ArrowRight className="h-3.5 w-3.5 text-slate-300 opacity-0 transition-opacity group-hover:opacity-100" />
+    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-line bg-line md:grid-cols-3 xl:grid-cols-6">
+      {items.map(({ label, value, sub, status }) => (
+        <Link key={label} href={status ? `${href}?status=${status}` : href} className="bg-white px-5 py-4 transition-colors hover:bg-canvas">
+          <div className="truncate text-[12px] text-muted">{label}</div>
+          <div className="mt-1.5 text-[22px] leading-tight font-semibold tracking-tight text-navy tabular">
+            {value}
           </div>
-          <div className="mt-4 text-[26px] leading-none font-semibold tracking-tight text-navy tabular-nums">{value.toLocaleString("en-IN")}</div>
-          <div className="mt-1.5 text-[13px] font-medium text-slate-600">{label}</div>
-          <div className="mt-0.5 text-[11.5px] text-slate-400">{sub}</div>
+          <div className="mt-1 truncate text-[11px] text-faint">{sub}</div>
         </Link>
       ))}
     </div>
@@ -71,28 +48,23 @@ export function KpiCards({ stats, href = "/contacts" }: { stats: Stats; href?: s
 
 export function FollowUpHighlights({ stats }: { stats: Stats }) {
   const items = [
-    { key: "today", label: "Due today", value: stats.follow_ups_today, icon: CalendarClock, tone: "text-primary bg-soft", ring: "border-blue-200" },
-    { key: "overdue", label: "Overdue", value: stats.follow_ups_overdue, icon: AlertCircle, tone: "text-red-600 bg-red-50", ring: "border-red-200" },
-    { key: "upcoming", label: "Upcoming", value: stats.follow_ups_upcoming, icon: CalendarDays, tone: "text-slate-600 bg-slate-100", ring: "border-line" },
+    { key: "today", label: "Follow-ups due today", value: stats.follow_ups_today },
+    { key: "overdue", label: "Overdue follow-ups", value: stats.follow_ups_overdue },
+    { key: "upcoming", label: "Upcoming follow-ups", value: stats.follow_ups_upcoming },
   ];
   return (
-    <div className="grid gap-3 sm:grid-cols-3">
-      {items.map(({ key, label, value, icon: Icon, tone, ring }) => (
+    <div className="grid gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-3">
+      {items.map(({ key, label, value }) => (
         <Link
           key={key}
           href={`/follow-ups?view=${key}`}
-          className={cn(
-            "flex items-center gap-3 rounded-2xl border bg-white px-4 py-3 shadow-card transition-colors hover:bg-slate-50/60",
-            value > 0 && key !== "upcoming" ? ring : "border-line",
-          )}
+          className="group flex items-center justify-between gap-3 bg-white px-5 py-3.5 transition-colors hover:bg-canvas"
         >
-          <span className={cn("flex h-9 w-9 items-center justify-center rounded-[10px]", tone)}>
-            <Icon className="h-[18px] w-[18px]" />
+          <span className="text-[13px] text-muted">{label}</span>
+          <span className="flex items-center gap-2">
+            <span className={cn("text-[17px] font-semibold tabular", key === "overdue" && value > 0 ? "text-danger" : "text-navy")}>{value}</span>
+            <ArrowRight className="h-3.5 w-3.5 text-faint transition-transform group-hover:translate-x-0.5" />
           </span>
-          <div className="flex-1">
-            <div className="text-[13px] font-medium text-slate-600">Follow-ups {label.toLowerCase()}</div>
-          </div>
-          <span className={cn("text-xl font-semibold tabular-nums", value > 0 && key === "overdue" ? "text-red-600" : "text-navy")}>{value}</span>
         </Link>
       ))}
     </div>
@@ -104,10 +76,10 @@ export function PipelineChart({ stats }: { stats: Stats }) {
   const contacted = t - stats.not_contacted;
   const interested = stats.positive + stats.sponsored;
   const stages = [
-    { label: "Total contacts", value: t, color: "#14213D" },
-    { label: "Contacted", value: contacted, color: "#1E40AF" },
-    { label: "Interested (positive + sponsored)", value: interested, color: "#10B981" },
-    { label: "Sponsored", value: stats.sponsored, color: "#2563EB" },
+    { label: "Total contacts", value: t, color: "#1C4980" },
+    { label: "Contacted", value: contacted, color: "#1C4980" },
+    { label: "Interested (positive + sponsored)", value: interested, color: "#1C4980" },
+    { label: "Sponsored", value: stats.sponsored, color: "#FFB900" },
   ];
   return (
     <div className="space-y-4" role="list" aria-label="Sponsorship pipeline">
@@ -117,13 +89,13 @@ export function PipelineChart({ stats }: { stats: Stats }) {
         return (
           <div key={s.label} role="listitem">
             <div className="mb-1.5 flex items-baseline justify-between gap-3 text-[13px]">
-              <span className="font-medium text-slate-700">{s.label}</span>
-              <span className="text-slate-500 tabular-nums">
+              <span className="text-muted">{s.label}</span>
+              <span className="text-faint tabular">
                 <span className="font-semibold text-navy">{s.value.toLocaleString("en-IN")}</span>
-                {conv !== null ? <span className="ml-2 text-xs text-slate-400">{conv}% of previous</span> : null}
+                {conv !== null ? <span className="ml-2 text-[11px] text-faint">{conv}% of previous</span> : null}
               </span>
             </div>
-            <div className="h-3 overflow-hidden rounded-full bg-slate-100">
+            <div className="h-2 overflow-hidden rounded-full bg-canvas ring-1 ring-line ring-inset">
               <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${w}%`, background: s.color }} />
             </div>
           </div>
@@ -200,24 +172,16 @@ export function ActivityFeed({
       {items.length === 0 ? (
         <EmptyState icon={<RefreshCcw className="h-5 w-5" />} title="No activity yet" description="Calls, status updates and follow-ups will show up here." className="py-10" />
       ) : (
-        <ul className="px-2 pb-3">
+        <ul className="px-2 pb-2">
           {items.map((a) => {
             const Icon = ICONS[a.activity_type] ?? RefreshCcw;
             const who = a.user_id === currentUserId ? "You" : (a.user_id && names[a.user_id]) || "A team member";
-            const tone =
-              a.activity_type === "status_changed" && a.new_status
-                ? a.new_status === "not_contacted"
-                  ? "bg-slate-100 text-slate-500"
-                  : `${STATUS_META[a.new_status].badge.split(" ").slice(0, 2).join(" ")}`
-                : "bg-soft text-primary";
             return (
-              <li key={a.id} className="flex items-start gap-3 rounded-xl px-3 py-2.5 hover:bg-slate-50">
-                <span className={cn("mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg", tone)}>
-                  <Icon className="h-4 w-4" />
-                </span>
-                <div className="min-w-0 flex-1 text-[13px] leading-relaxed text-slate-600">
+              <li key={a.id} className="flex items-start gap-3 border-b border-line/70 px-3 py-3 last:border-0">
+                <Icon className="mt-0.5 h-4 w-4 shrink-0 text-faint" />
+                <div className="min-w-0 flex-1 text-[13px] leading-relaxed text-muted">
                   <span className="font-medium text-navy">{who}</span> {describe(a)}
-                  <div className="text-[11.5px] text-slate-400">{relativeTime(a.created_at)}</div>
+                  <div className="text-[11px] text-faint">{relativeTime(a.created_at)}</div>
                 </div>
               </li>
             );

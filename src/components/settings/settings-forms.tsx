@@ -65,7 +65,7 @@ export function PasswordForm() {
         </Field>
       </div>
       {error ? (
-        <p role="alert" className="text-[13px] text-red-600">
+        <p role="alert" className="text-[13px] text-danger">
           {error}
         </p>
       ) : null}

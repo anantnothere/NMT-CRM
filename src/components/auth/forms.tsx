@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useState } from "react";
-import { ArrowLeft, Eye, EyeOff, MailCheck, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff } from "lucide-react";
 import { loginAction, registerAction, type FormState } from "@/app/actions/auth";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/input";
@@ -15,7 +15,7 @@ function PasswordInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
       <button
         type="button"
         onClick={() => setShow((s) => !s)}
-        className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-1.5 text-slate-400 hover:text-navy"
+        className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-1.5 text-faint hover:text-navy"
         aria-label={show ? "Hide password" : "Show password"}
       >
         {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -27,7 +27,7 @@ function PasswordInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
 function FormError({ message }: { message?: string }) {
   if (!message) return null;
   return (
-    <div role="alert" className="rounded-[10px] border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] text-red-700">
+    <div role="alert" className="rounded-lg border border-danger/20 bg-danger-soft px-3.5 py-2.5 text-[13px] text-danger">
       {message}
     </div>
   );
@@ -35,7 +35,7 @@ function FormError({ message }: { message?: string }) {
 
 export function BackLink() {
   return (
-    <Link href="/" className="mb-8 inline-flex items-center gap-1.5 text-[13px] text-muted transition-colors hover:text-navy">
+    <Link href="/" className="mb-6 inline-flex items-center gap-1.5 text-[13px] text-muted transition-colors hover:text-navy">
       <ArrowLeft className="h-3.5 w-3.5" /> All options
     </Link>
   );
@@ -68,7 +68,7 @@ export function LoginForm({ mode, next, notice }: { mode: "member" | "admin"; ne
       <Button type="submit" size="lg" className="w-full" loading={pending}>
         {mode === "admin" ? (
           <>
-            <ShieldCheck className="h-4 w-4" /> Sign in as Admin
+            Sign in as admin
           </>
         ) : (
           "Sign in"
@@ -83,12 +83,9 @@ export function RegisterForm() {
   const fe = state.fieldErrors ?? {};
   if (state.success) {
     return (
-      <div className="rounded-2xl border border-blue-100 bg-soft p-6 text-center">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-white text-primary shadow-card">
-          <MailCheck className="h-6 w-6" />
-        </div>
+      <div className="text-center">
         <h2 className="text-base font-semibold text-navy">Registration received</h2>
-        <p className="mt-2 text-sm text-slate-600">{state.success}</p>
+        <p className="mt-2 text-[13px] text-muted">{state.success}</p>
         <Link href="/login" className="mt-5 inline-block text-sm font-medium text-primary hover:underline">
           Go to login
         </Link>

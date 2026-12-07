@@ -150,7 +150,7 @@ export function ContactsTable({
   return (
     <div className="space-y-4">
       {/* Status filter tabs */}
-      <div className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1" role="tablist" aria-label="Filter by status">
+      <div className="no-scrollbar inline-flex max-w-full overflow-x-auto rounded-full bg-line/60 p-1" role="tablist" aria-label="Filter by status">
         {tabs.map((t) => {
           const on = filters.status === t.key;
           return (
@@ -160,25 +160,25 @@ export function ContactsTable({
               aria-selected={on}
               onClick={() => setParams({ status: t.key })}
               className={cn(
-                "flex shrink-0 items-center gap-2 rounded-[10px] border px-3 py-1.5 text-[13px] font-medium transition-colors",
-                on ? "border-navy bg-navy text-white" : "border-line bg-white text-slate-600 hover:border-slate-300 hover:text-navy",
+                "flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] whitespace-nowrap transition-colors",
+                on ? "bg-white font-semibold text-navy shadow-[0_1px_2px_rgba(16,24,40,0.08)]" : "text-muted hover:text-navy",
               )}
             >
               {"status" in t && t.status ? (
-                <span className={cn("h-2.5 w-2.5 rounded-full", STATUS_META[t.status].dot, on && t.status === "not_contacted" && "ring-white/60")} />
+                <span className={cn("h-1.5 w-1.5 rounded-full", STATUS_META[t.status].dot)} />
               ) : null}
               {t.label}
-              <span className={cn("rounded-md px-1.5 text-[11px] tabular-nums", on ? "bg-white/15" : "bg-slate-100 text-slate-500")}>{t.count}</span>
+              <span className="text-[11px] text-faint tabular">{t.count}</span>
             </button>
           );
         })}
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-card">
+      <div className="overflow-hidden rounded-[14px] border border-line bg-white">
         {/* Toolbar */}
         <div className="flex flex-col gap-3 border-b border-line p-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-faint" />
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -189,7 +189,7 @@ export function ContactsTable({
             {search ? (
               <button
                 onClick={() => setSearch("")}
-                className="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-slate-400 hover:text-navy"
+                className="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-faint hover:text-navy"
                 aria-label="Clear search"
               >
                 <X className="h-3.5 w-3.5" />
@@ -212,17 +212,17 @@ export function ContactsTable({
         </div>
 
         {showFilters ? (
-          <div className="flex flex-wrap items-end gap-3 border-b border-line bg-slate-50/60 px-3 py-3">
-            <label className="text-xs font-medium text-slate-600">
+          <div className="flex flex-wrap items-end gap-3 border-b border-line bg-canvas/60 px-3 py-3">
+            <label className="text-xs font-medium text-muted">
               Added from
               <Input type="date" value={filters.from} onChange={(e) => setParams({ from: e.target.value || null })} className="mt-1 w-40" />
             </label>
-            <label className="text-xs font-medium text-slate-600">
+            <label className="text-xs font-medium text-muted">
               Added to
               <Input type="date" value={filters.to} onChange={(e) => setParams({ to: e.target.value || null })} className="mt-1 w-40" />
             </label>
             {isGlobal ? (
-              <label className="text-xs font-medium text-slate-600">
+              <label className="text-xs font-medium text-muted">
                 Assigned member
                 <Select value={filters.owner} onChange={(e) => setParams({ owner: e.target.value || null })} className="mt-1 w-52">
                   <option value="">All members</option>
@@ -264,8 +264,7 @@ export function ContactsTable({
               />
             ) : (
               <EmptyState
-                mascot
-                title={isGlobal ? "The team database is empty" : "No contacts yet, gng"}
+                title={isGlobal ? "The team database is empty" : "No contacts yet"}
                 description="Import your sponsor list from Excel/CSV or add a contact manually to get started."
                 action={
                   <div className="flex flex-wrap justify-center gap-2">
@@ -285,7 +284,7 @@ export function ContactsTable({
               <div className="hidden overflow-x-auto md:block">
                 <table className="w-full text-left text-[13.5px]">
                   <thead>
-                    <tr className="border-b border-line bg-slate-50/70 text-[11.5px] font-semibold tracking-wide text-slate-500 uppercase">
+                    <tr className="border-b border-line bg-canvas/70 text-[11.5px] font-semibold tracking-wide text-muted uppercase">
                       {isGlobal ? (
                         <th className="w-10 py-2.5 pl-4">
                           <input
@@ -315,7 +314,7 @@ export function ContactsTable({
                   </thead>
                   <tbody className="divide-y divide-line">
                     {rows.map((c) => (
-                      <tr key={c.id} className={cn("group transition-colors hover:bg-blue-50/40", selected.has(c.id) && "bg-blue-50/60")}>
+                      <tr key={c.id} className={cn("group transition-colors hover:bg-soft/40", selected.has(c.id) && "bg-soft/60")}>
                         {isGlobal ? (
                           <td className="py-3 pl-4">
                             <input
@@ -342,14 +341,14 @@ export function ContactsTable({
                             </span>
                           </div>
                         </td>
-                        <td className="max-w-48 truncate px-3 py-3 text-slate-600">{c.person_name || <span className="text-slate-300">—</span>}</td>
-                        <td className="px-3 py-3 whitespace-nowrap text-slate-700 tabular-nums">{formatPhone(c.phone_number)}</td>
+                        <td className="max-w-48 truncate px-3 py-3 text-muted">{c.person_name || <span className="text-faint">—</span>}</td>
+                        <td className="px-3 py-3 whitespace-nowrap text-muted tabular-nums">{formatPhone(c.phone_number)}</td>
                         <td className="px-3 py-3">
                           <StatusSelect value={statusOf(c)} onChange={(s) => changeStatus(c, s)} />
                         </td>
-                        {isGlobal ? <td className="max-w-40 truncate px-3 py-3 text-slate-600">{c.owner?.full_name ?? "—"}</td> : null}
-                        <td className="px-3 py-3 whitespace-nowrap text-slate-500" title={c.last_contacted_at ? formatDateTime(c.last_contacted_at) : undefined}>
-                          {c.last_contacted_at ? relativeTime(c.last_contacted_at) : <span className="text-slate-300">Never</span>}
+                        {isGlobal ? <td className="max-w-40 truncate px-3 py-3 text-muted">{c.owner?.full_name ?? "—"}</td> : null}
+                        <td className="px-3 py-3 whitespace-nowrap text-muted" title={c.last_contacted_at ? formatDateTime(c.last_contacted_at) : undefined}>
+                          {c.last_contacted_at ? relativeTime(c.last_contacted_at) : <span className="text-faint">Never</span>}
                         </td>
                         <td className="px-3 py-3 whitespace-nowrap">
                           <FollowUpCell date={c.follow_up_date} />
@@ -366,7 +365,7 @@ export function ContactsTable({
               {/* Mobile cards */}
               <ul className="divide-y divide-line md:hidden">
                 {rows.map((c) => (
-                  <li key={c.id} className="px-4 py-3.5 active:bg-slate-50/80">
+                  <li key={c.id} className="px-4 py-3.5 active:bg-canvas/80">
                     <div className="flex items-start gap-3">
                       {isGlobal ? (
                         <input
@@ -388,16 +387,16 @@ export function ContactsTable({
                       <CompanyAvatar name={c.company_name} />
                       <div className="min-w-0 flex-1">
                         <div className="truncate text-[15px] font-semibold text-navy">{c.company_name}</div>
-                        <div className="truncate text-[13px] text-slate-500">
+                        <div className="truncate text-[13px] text-muted">
                           {c.person_name || "—"} · <span className="tabular-nums">{formatPhone(c.phone_number)}</span>
                         </div>
-                        {isGlobal && c.owner ? <div className="mt-0.5 text-xs text-slate-400">Owner: {c.owner.full_name}</div> : null}
+                        {isGlobal && c.owner ? <div className="mt-0.5 text-xs text-faint">Owner: {c.owner.full_name}</div> : null}
                       </div>
                       </button>
                       <a
                         href={telHref(c.phone_number)}
                         onClick={() => onCall(c)}
-                        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-white shadow-md shadow-blue-600/30 transition-transform active:scale-90"
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-white text-primary transition-colors active:bg-soft"
                         aria-label={`Call ${c.company_name}`}
                       >
                         <Phone className="h-[18px] w-[18px]" />
@@ -419,7 +418,7 @@ export function ContactsTable({
 
         {/* Pagination */}
         {total > 0 ? (
-          <div className="flex flex-col items-center justify-between gap-3 border-t border-line px-4 py-3 text-[13px] text-slate-500 sm:flex-row">
+          <div className="flex flex-col items-center justify-between gap-3 border-t border-line px-4 py-3 text-[13px] text-muted sm:flex-row">
             <div>
               Showing <span className="font-medium text-navy tabular-nums">{startIdx}</span>–
               <span className="font-medium text-navy tabular-nums">{endIdx}</span> of{" "}
@@ -472,18 +471,18 @@ export function ContactsTable({
 }
 
 function CompanyAvatar({ name }: { name: string }) {
-  const palette = ["bg-blue-50 text-blue-700", "bg-indigo-50 text-indigo-700", "bg-sky-50 text-sky-700", "bg-slate-100 text-slate-700", "bg-cyan-50 text-cyan-700"];
+  const palette = ["bg-canvas text-muted ring-1 ring-line"];
   let h = 0;
   for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   return (
-    <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] text-[13px] font-semibold", palette[h % palette.length])}>
+    <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold", palette[h % palette.length])}>
       {name.trim()[0]?.toUpperCase() ?? "?"}
     </span>
   );
 }
 
 function FollowUpCell({ date, hideEmpty }: { date: string | null; hideEmpty?: boolean }) {
-  if (!date) return hideEmpty ? null : <span className="text-slate-300">—</span>;
+  if (!date) return hideEmpty ? null : <span className="text-faint">—</span>;
   const d = new Date(date);
   const now = new Date();
   const overdue = d < now;
@@ -493,7 +492,7 @@ function FollowUpCell({ date, hideEmpty }: { date: string | null; hideEmpty?: bo
       title={formatDateTime(date)}
       className={cn(
         "inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium",
-        overdue ? "bg-red-50 text-red-700" : soon ? "bg-amber-50 text-amber-800" : "bg-slate-100 text-slate-600",
+        overdue ? "bg-danger-soft text-danger" : soon ? "bg-brand-soft text-[#8a6100]" : "bg-canvas text-muted",
       )}
     >
       <CalendarClock className="h-3 w-3" />
@@ -509,14 +508,14 @@ function RowActions({ c, onCall, open }: { c: ContactRow; onCall: (c: ContactRow
       <a
         href={telHref(c.phone_number)}
         onClick={() => onCall(c)}
-        className="inline-flex h-8 items-center gap-1.5 rounded-[10px] bg-primary px-3 text-[13px] font-medium text-white shadow-sm shadow-blue-600/20 transition-colors hover:bg-primary-hover"
+        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-white px-3 text-[13px] font-medium text-navy transition-colors hover:border-primary/30 hover:bg-soft hover:text-primary"
         aria-label={`Call ${c.company_name} at ${c.phone_number}`}
       >
         <Phone className="h-3.5 w-3.5" /> Call
       </a>
       <button
         onClick={() => open("followup", c)}
-        className="hidden rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-navy xl:inline-flex"
+        className="hidden rounded-lg p-2 text-faint transition-colors hover:bg-canvas hover:text-navy xl:inline-flex"
         aria-label="Schedule follow-up"
         title="Schedule follow-up"
       >
@@ -530,7 +529,7 @@ function RowActions({ c, onCall, open }: { c: ContactRow; onCall: (c: ContactRow
 function MoreMenu({ c, open }: { c: ContactRow; open: (d: Dlg, c: ContactRow) => void }) {
   return (
     <DropdownMenu>
-      <DropdownTrigger className="rounded-lg p-2 text-slate-400 transition-colors outline-none hover:bg-slate-100 hover:text-navy focus-visible:ring-2 focus-visible:ring-primary" aria-label={`More actions for ${c.company_name}`}>
+      <DropdownTrigger className="rounded-lg p-2 text-faint transition-colors outline-none hover:bg-canvas hover:text-navy focus-visible:ring-2 focus-visible:ring-primary" aria-label={`More actions for ${c.company_name}`}>
         <MoreHorizontal className="h-4 w-4" />
       </DropdownTrigger>
       <DropdownContent>
@@ -592,10 +591,10 @@ function BulkBar({ ids, members, onDone }: { ids: string[]; members: MemberOptio
             </DropdownItem>
           </DropdownContent>
         </DropdownMenu>
-        <button onClick={() => setMode("delete")} className="inline-flex h-8 items-center gap-1.5 rounded-[10px] bg-red-500/90 px-3 text-[13px] font-medium hover:bg-red-500">
+        <button onClick={() => setMode("delete")} className="inline-flex h-8 items-center gap-1.5 rounded-[10px] bg-danger/90 px-3 text-[13px] font-medium hover:bg-danger">
           <Trash2 className="h-3.5 w-3.5" /> Delete
         </button>
-        <button onClick={onDone} className="inline-flex h-8 items-center rounded-[10px] px-2 text-[13px] text-blue-100 hover:text-white" aria-label="Clear selection">
+        <button onClick={onDone} className="inline-flex h-8 items-center rounded-[10px] px-2 text-[13px] text-white/70 hover:text-white" aria-label="Clear selection">
           <X className="h-4 w-4" />
         </button>
       </div>

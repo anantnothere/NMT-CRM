@@ -153,7 +153,7 @@ function StatusTiles({ value, onChange }: { value: SponsorshipStatus | null; onC
             onClick={() => onChange(active ? null : s)}
             className={cn(
               "flex items-center gap-2 rounded-[10px] border px-3 py-2.5 text-left text-[13px] font-medium transition-all",
-              active ? "border-primary bg-soft text-navy ring-2 ring-blue-100" : "border-line text-slate-600 hover:border-slate-300 hover:bg-slate-50",
+              active ? "border-primary bg-soft text-navy ring-2 ring-primary/15" : "border-line text-muted hover:border-line hover:bg-canvas",
             )}
           >
             <StatusDot status={s} className="h-3 w-3" />
@@ -224,7 +224,7 @@ function LogCallInner({ open, onOpenChange, contact }: Base & { contact: Contact
       <div className="space-y-5">
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <span className="text-[13px] font-medium text-slate-700">Update status</span>
+            <span className="text-[13px] font-medium text-muted">Update status</span>
             <span className="text-xs text-muted">
               Currently <StatusBadge status={contact.sponsorship_status} className="ml-1 py-0.5" />
             </span>
@@ -323,7 +323,7 @@ function FollowUpInner({ open, onOpenChange, contact }: Base & { contact: Contac
                 const d = new Date(Date.now() + p.days * 86400000);
                 setWhen(toLocalInputValue(d).slice(0, 11) + "10:00");
               }}
-              className="rounded-full border border-line px-3 py-1 text-xs font-medium text-slate-600 hover:border-primary hover:text-primary"
+              className="rounded-full border border-line px-3 py-1 text-xs font-medium text-muted hover:border-primary hover:text-primary"
             >
               {p.label}
             </button>
@@ -456,14 +456,14 @@ function HistoryInner({ open, onOpenChange, contact }: Base & { contact: Contact
   }, [contact.id]);
   return (
     <Dialog open={open} onOpenChange={onOpenChange} title={contact.company_name} description="Activity, notes and follow-ups" size="lg">
-      <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl bg-slate-50 p-3 text-[13px]">
+      <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl bg-canvas p-3 text-[13px]">
         <StatusBadge status={contact.sponsorship_status} />
-        <span className="text-slate-400">·</span>
-        <span className="text-slate-600">{contact.person_name || "No contact person"}</span>
-        <span className="text-slate-400">·</span>
-        <span className="text-slate-600 tabular-nums">{formatPhone(contact.phone_number)}</span>
+        <span className="text-faint">·</span>
+        <span className="text-muted">{contact.person_name || "No contact person"}</span>
+        <span className="text-faint">·</span>
+        <span className="text-muted tabular-nums">{formatPhone(contact.phone_number)}</span>
       </div>
-      {error ? <p className="py-8 text-center text-sm text-red-600">{error}</p> : null}
+      {error ? <p className="py-8 text-center text-sm text-danger">{error}</p> : null}
       {!items && !error ? (
         <div className="flex justify-center py-12 text-muted">
           <Loader2 className="h-5 w-5 animate-spin" />
@@ -475,15 +475,8 @@ function HistoryInner({ open, onOpenChange, contact }: Base & { contact: Contact
           {items.map((h) => {
             const Icon = ACT_ICON[h.type] ?? (h.type === "follow_up" && h.completed_at ? CalendarCheck2 : CheckCircle2);
             return (
-              <li key={`${h.kind}-${h.id}`} className="relative flex gap-3 rounded-xl px-2 py-2.5 hover:bg-slate-50">
-                <span
-                  className={cn(
-                    "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
-                    h.kind === "note" ? "bg-amber-50 text-amber-600" : h.kind === "follow_up" ? "bg-violet-50 text-violet-600" : "bg-soft text-primary",
-                  )}
-                >
-                  <Icon className="h-4 w-4" />
-                </span>
+              <li key={`${h.kind}-${h.id}`} className="relative flex gap-3 rounded-xl px-2 py-2.5 hover:bg-canvas">
+                <Icon className="mt-0.5 h-4 w-4 shrink-0 text-faint" />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-x-2 text-[13px]">
                     <span className="font-semibold text-navy">{historyTitle(h)}</span>
@@ -494,18 +487,18 @@ function HistoryInner({ open, onOpenChange, contact }: Base & { contact: Contact
                   {h.type === "status_changed" && h.new_status ? (
                     <div className="mt-1.5 flex items-center gap-1.5">
                       {h.old_status ? <StatusBadge status={h.old_status} className="py-0.5" /> : null}
-                      <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
+                      <ArrowRight className="h-3.5 w-3.5 text-faint" />
                       <StatusBadge status={h.new_status} className="py-0.5" />
                     </div>
                   ) : null}
                   {h.kind === "follow_up" && h.scheduled_at ? (
-                    <div className="mt-0.5 text-[13px] text-slate-600">
+                    <div className="mt-0.5 text-[13px] text-muted">
                       Due {formatDateTime(h.scheduled_at)}
                       {h.completed_at ? ` · done ${formatDateTime(h.completed_at)}` : ""}
                     </div>
                   ) : null}
                   {h.text && h.type !== "status_changed" && h.type !== "created" ? (
-                    <p className="mt-0.5 text-[13px] whitespace-pre-wrap text-slate-600">{h.text}</p>
+                    <p className="mt-0.5 text-[13px] whitespace-pre-wrap text-muted">{h.text}</p>
                   ) : null}
                 </div>
               </li>

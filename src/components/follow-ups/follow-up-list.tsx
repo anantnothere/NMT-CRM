@@ -69,29 +69,22 @@ export function FollowUpList({ items, view, currentUserId, isAdmin }: { items: F
           return (
             <li key={f.id} className={cn("flex flex-col gap-3 px-4 py-4 transition-opacity sm:flex-row sm:items-center sm:px-5", done.has(f.id) && "opacity-50")}>
               <div className="flex min-w-0 flex-1 items-start gap-3">
-                <span
-                  className={cn(
-                    "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px]",
-                    isDone ? "bg-emerald-50 text-emerald-600" : overdue ? "bg-red-50 text-red-600" : "bg-soft text-primary",
-                  )}
-                >
-                  {isDone ? <Check className="h-[18px] w-[18px]" /> : <CalendarClock className="h-[18px] w-[18px]" />}
-                </span>
+                <span className="mt-1 shrink-0">{isDone ? <Check className="h-4 w-4 text-success" /> : <CalendarClock className={cn("h-4 w-4", overdue ? "text-danger" : "text-faint")} />}</span>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-semibold text-navy">{c.company_name}</span>
                     <StatusBadge status={c.sponsorship_status} className="px-2 py-0 text-[11px]" />
                   </div>
-                  <div className="mt-0.5 text-[13px] text-slate-500">
+                  <div className="mt-0.5 text-[13px] text-muted">
                     {c.person_name || "—"} · <span className="tabular-nums">{formatPhone(c.phone_number)}</span>
                   </div>
-                  {f.note ? <p className="mt-1 text-[13px] text-slate-700">{f.note}</p> : null}
+                  {f.note ? <p className="mt-1 text-[13px] text-muted">{f.note}</p> : null}
                 </div>
               </div>
               <div className="flex items-center gap-2 sm:justify-end">
-                <div className={cn("mr-1 text-right text-xs", overdue ? "font-medium text-red-600" : "text-slate-500")}>
+                <div className={cn("mr-1 text-right text-xs", overdue ? "font-medium text-danger" : "text-muted")}>
                   <div>{formatDateTime(f.scheduled_at)}</div>
-                  <div className="text-slate-400">{f.completed_at ? `done ${relativeTime(f.completed_at)}` : overdue ? `overdue · ${relativeTime(f.scheduled_at)}` : ""}</div>
+                  <div className="text-faint">{f.completed_at ? `done ${relativeTime(f.completed_at)}` : overdue ? `overdue · ${relativeTime(f.scheduled_at)}` : ""}</div>
                 </div>
                 {!isDone ? (
                   <>
@@ -120,7 +113,7 @@ export function FollowUpList({ items, view, currentUserId, isAdmin }: { items: F
                     <button
                       onClick={() => complete(f.id)}
                       disabled={pending && busy === f.id}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-[10px] bg-emerald-600 px-3 text-[13px] font-medium text-white hover:bg-emerald-700 disabled:opacity-60"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-[10px] bg-success px-3 text-[13px] font-medium text-white hover:bg-success/90 disabled:opacity-60"
                     >
                       <Check className="h-3.5 w-3.5" /> Done
                     </button>
@@ -130,7 +123,7 @@ export function FollowUpList({ items, view, currentUserId, isAdmin }: { items: F
                   <button
                     onClick={() => remove(f.id)}
                     disabled={pending && busy === f.id}
-                    className="rounded-lg p-2 text-slate-300 hover:bg-red-50 hover:text-red-600"
+                    className="rounded-lg p-2 text-faint hover:bg-danger-soft hover:text-danger"
                     aria-label="Remove follow-up"
                     title="Remove follow-up"
                   >

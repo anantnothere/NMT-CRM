@@ -48,8 +48,8 @@ export default async function FollowUpsPage({ searchParams }: PageProps<"/follow
     { key: "completed", label: "Completed", count: null },
   ];
   const empty = {
-    today: ["Nothing due today", "Enjoy the calm — or get ahead on tomorrow's calls."],
-    overdue: ["No overdue follow-ups", "You're fully caught up. Nice work, Champ!"],
+    today: ["Nothing due today", "Nothing scheduled. You can get ahead on tomorrow's calls."],
+    overdue: ["No overdue follow-ups", "You're all caught up."],
     upcoming: ["No upcoming follow-ups", "Schedule a follow-up from any contact's actions menu."],
     completed: ["No completed follow-ups yet", "Completed follow-ups will appear here."],
   }[view];
@@ -65,7 +65,7 @@ export default async function FollowUpsPage({ searchParams }: PageProps<"/follow
           </Link>
         }
       />
-      <div className="mb-4 flex gap-1 overflow-x-auto" role="tablist">
+      <div className="no-scrollbar mb-4 inline-flex max-w-full overflow-x-auto rounded-full bg-line/60 p-1" role="tablist">
         {tabs.map((t) => (
           <Link
             key={t.key}
@@ -73,16 +73,16 @@ export default async function FollowUpsPage({ searchParams }: PageProps<"/follow
             role="tab"
             aria-selected={view === t.key}
             className={cn(
-              "flex shrink-0 items-center gap-2 rounded-[10px] border px-3.5 py-1.5 text-[13px] font-medium transition-colors",
-              view === t.key ? "border-navy bg-navy text-white" : "border-line bg-white text-slate-600 hover:text-navy",
+              "flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] whitespace-nowrap transition-colors",
+              view === t.key ? "bg-white font-semibold text-navy shadow-[0_1px_2px_rgba(16,24,40,0.08)]" : "text-muted hover:text-navy",
             )}
           >
             {t.label}
             {t.count !== null ? (
               <span
                 className={cn(
-                  "rounded-md px-1.5 text-[11px] tabular-nums",
-                  view === t.key ? "bg-white/15" : t.key === "overdue" && t.count > 0 ? "bg-red-100 text-red-700" : "bg-slate-100 text-slate-500",
+                  "text-[11px] tabular",
+                  t.key === "overdue" && t.count > 0 ? "font-semibold text-danger" : "text-faint",
                 )}
               >
                 {t.count}
@@ -93,7 +93,7 @@ export default async function FollowUpsPage({ searchParams }: PageProps<"/follow
       </div>
       <Card>
         {items.length === 0 ? (
-          <EmptyState mascot title={empty[0]!} description={empty[1]} />
+          <EmptyState title={empty[0]!} description={empty[1]} />
         ) : (
           <FollowUpList items={items} view={view} currentUserId={profile.id} isAdmin={isAdmin} />
         )}

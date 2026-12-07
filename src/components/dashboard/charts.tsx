@@ -12,7 +12,7 @@ export function StatusDistributionChart({ counts }: { counts: Record<Sponsorship
     value: counts[s] ?? 0,
     pct: total ? Math.round(((counts[s] ?? 0) / total) * 100) : 0,
     // "No colour" status is drawn in neutral slate so it stays visible on white.
-    fill: s === "not_contacted" ? "#94A3B8" : STATUS_META[s].hex,
+    fill: s === "not_contacted" ? "#B8C0CC" : STATUS_META[s].hex,
   }));
   return (
     <div className="h-64 w-full" role="img" aria-label={`Status distribution: ${data.map((d) => `${d.name} ${d.value}`).join(", ")}`}>
@@ -25,10 +25,10 @@ export function StatusDistributionChart({ counts }: { counts: Record<Sponsorship
             width={112}
             axisLine={false}
             tickLine={false}
-            tick={{ fill: "#475569", fontSize: 12.5 }}
+            tick={{ fill: "#5B6677", fontSize: 12.5 }}
           />
           <Tooltip
-            cursor={{ fill: "rgba(37,99,235,0.05)" }}
+            cursor={{ fill: "rgba(28,73,128,0.04)" }}
             content={({ active, payload }) => {
               if (!active || !payload?.length) return null;
               const d = payload[0]!.payload as (typeof data)[number];
@@ -38,14 +38,14 @@ export function StatusDistributionChart({ counts }: { counts: Record<Sponsorship
                     <span className="h-2.5 w-2.5 rounded-full" style={{ background: d.fill }} />
                     {d.name}
                   </div>
-                  <div className="mt-0.5 text-slate-600 tabular-nums">
+                  <div className="mt-0.5 text-muted tabular-nums">
                     {d.value} contacts · {d.pct}%
                   </div>
                 </div>
               );
             }}
           />
-          <Bar dataKey="value" radius={[0, 4, 4, 0]} maxBarSize={22} minPointSize={3} isAnimationActive={false} background={{ fill: "#F1F5F9", radius: 4 }}>
+          <Bar dataKey="value" radius={[0, 4, 4, 0]} maxBarSize={22} minPointSize={3} isAnimationActive={false} background={{ fill: "#F7F8FA", radius: 4 }}>
             {data.map((d) => (
               <Cell key={d.key} fill={d.fill} />
             ))}
@@ -53,7 +53,7 @@ export function StatusDistributionChart({ counts }: { counts: Record<Sponsorship
               dataKey="value"
               position="right"
               formatter={(v) => String(v ?? 0)}
-              style={{ fill: "#14213D", fontSize: 12, fontWeight: 600 }}
+              style={{ fill: "#18212F", fontSize: 12, fontWeight: 600 }}
             />
           </Bar>
         </BarChart>
@@ -69,16 +69,16 @@ export function MemberBarChart({ data }: { data: { name: string; positive: numbe
     <div className="h-72 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={rows} margin={{ top: 16, right: 8, bottom: 4, left: -16 }} barGap={2} barCategoryGap="28%">
-          <XAxis dataKey="name" tickLine={false} axisLine={{ stroke: "#E5EAF3" }} tick={{ fill: "#64748B", fontSize: 12 }} interval={0} />
-          <YAxis allowDecimals={false} tickLine={false} axisLine={false} tick={{ fill: "#94A3B8", fontSize: 11 }} />
+          <XAxis dataKey="name" tickLine={false} axisLine={{ stroke: "#E8EBF0" }} tick={{ fill: "#5B6677", fontSize: 12 }} interval={0} />
+          <YAxis allowDecimals={false} tickLine={false} axisLine={false} tick={{ fill: "#8A94A6", fontSize: 11 }} />
           <Tooltip
-            cursor={{ fill: "rgba(37,99,235,0.05)" }}
+            cursor={{ fill: "rgba(28,73,128,0.04)" }}
             content={({ active, payload, label }) =>
               active && payload?.length ? (
                 <div className="rounded-lg border border-line bg-white px-3 py-2 text-xs shadow-pop">
                   <div className="mb-1 font-semibold text-navy">{label}</div>
                   {payload.map((p) => (
-                    <div key={String(p.dataKey)} className="flex items-center gap-1.5 text-slate-600 tabular-nums">
+                    <div key={String(p.dataKey)} className="flex items-center gap-1.5 text-muted tabular-nums">
                       <span className="h-2 w-2 rounded-full" style={{ background: p.color }} />
                       {p.name}: {String(p.value)}
                     </div>
@@ -87,10 +87,10 @@ export function MemberBarChart({ data }: { data: { name: string; positive: numbe
               ) : null
             }
           />
-          <Bar dataKey="sponsored" name="Sponsored" fill="#2563EB" radius={[4, 4, 0, 0]} maxBarSize={28} isAnimationActive={false}>
-            <LabelList dataKey="sponsored" position="top" style={{ fill: "#14213D", fontSize: 11, fontWeight: 600 }} />
+          <Bar dataKey="sponsored" name="Sponsored" fill="#1C4980" radius={[4, 4, 0, 0]} maxBarSize={28} isAnimationActive={false}>
+            <LabelList dataKey="sponsored" position="top" style={{ fill: "#18212F", fontSize: 11, fontWeight: 600 }} />
           </Bar>
-          <Bar dataKey="positive" name="Positive leads" fill="#10B981" radius={[4, 4, 0, 0]} maxBarSize={28} isAnimationActive={false} />
+          <Bar dataKey="positive" name="Positive leads" fill="#FFB900" radius={[4, 4, 0, 0]} maxBarSize={28} isAnimationActive={false} />
         </BarChart>
       </ResponsiveContainer>
     </div>

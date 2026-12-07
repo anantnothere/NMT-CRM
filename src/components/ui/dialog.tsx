@@ -25,18 +25,18 @@ export function Dialog({
   return (
     <D.Root open={open} onOpenChange={onOpenChange}>
       <D.Portal>
-        <D.Overlay className="animate-overlay-in fixed inset-0 z-50 bg-navy/30 backdrop-blur-[2px]" />
+        <D.Overlay className="animate-overlay-in fixed inset-0 z-50 bg-navy/40" />
         <D.Content
           className={cn(
-            "dialog-content fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] w-full flex-col rounded-t-3xl border border-line bg-white shadow-pop focus:outline-none",
-            "sm:inset-x-auto sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:max-h-[88dvh] sm:w-[calc(100vw-2rem)] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl",
+            "dialog-content fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] w-full flex-col rounded-t-2xl border border-line bg-white shadow-pop focus:outline-none",
+            "sm:inset-x-auto sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:max-h-[88dvh] sm:w-[calc(100vw-2rem)] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-[14px]",
             widths[size],
           )}
         >
-          <div className="mx-auto mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-slate-200 sm:hidden" aria-hidden />
+          <div className="mx-auto mt-2.5 h-1 w-9 shrink-0 rounded-full bg-line sm:hidden" aria-hidden />
           <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
             <div className="min-w-0">
-              <D.Title className="text-base font-semibold text-navy">{title}</D.Title>
+              <D.Title className="text-[15px] font-semibold text-navy">{title}</D.Title>
               {description ? (
                 <D.Description className="mt-0.5 text-[13px] text-muted">{description}</D.Description>
               ) : (
@@ -44,7 +44,7 @@ export function Dialog({
               )}
             </div>
             <D.Close
-              className="-mr-1 rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-navy"
+              className="-mr-1 rounded-lg p-1.5 text-faint transition-colors hover:bg-canvas hover:text-navy"
               aria-label="Close"
             >
               <X className="h-4 w-4" />
@@ -52,7 +52,7 @@ export function Dialog({
           </div>
           <div className={cn("min-h-0 overflow-y-auto px-5 py-4", !footer && "pb-safe")}>{children}</div>
           {footer ? (
-            <div className="pb-safe flex items-center justify-end gap-2 border-t border-line bg-slate-50/60 px-5 py-3.5 max-sm:[&>*]:h-11 max-sm:[&>*]:flex-1">
+            <div className="pb-safe flex items-center justify-end gap-2 border-t border-line bg-canvas/60 px-5 py-3.5 max-sm:[&>*]:h-11 max-sm:[&>*]:flex-1">
               {footer}
             </div>
           ) : null}
@@ -91,7 +91,7 @@ export function ConfirmDialog({
       footer={
         <>
           <button
-            className="h-9 rounded-[10px] border border-line bg-white px-4 text-sm font-medium text-navy hover:bg-slate-50"
+            className="h-9 rounded-[10px] border border-line bg-white px-4 text-sm font-medium text-navy hover:bg-canvas"
             onClick={() => onOpenChange(false)}
           >
             Cancel
@@ -101,7 +101,7 @@ export function ConfirmDialog({
             onClick={onConfirm}
             className={cn(
               "h-9 rounded-[10px] px-4 text-sm font-medium text-white disabled:opacity-60",
-              destructive ? "bg-red-600 hover:bg-red-700" : "bg-primary hover:bg-primary-hover",
+              destructive ? "bg-danger hover:bg-danger/90" : "bg-primary hover:bg-primary-hover",
             )}
           >
             {loading ? "Working…" : confirmLabel}
@@ -109,7 +109,7 @@ export function ConfirmDialog({
         </>
       }
     >
-      <div className="text-sm text-slate-600">{description}</div>
+      <div className="text-sm text-muted">{description}</div>
     </Dialog>
   );
 }

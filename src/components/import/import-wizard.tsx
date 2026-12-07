@@ -139,16 +139,14 @@ export function ImportWizard() {
   if (result) {
     return (
       <Card className="animate-fade-in p-10 text-center">
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
-          <CheckCircle2 className="h-7 w-7" />
-        </div>
+        <CheckCircle2 className="mx-auto mb-3 h-7 w-7 text-success" />
         <h2 className="text-xl font-semibold text-navy">
           {result.inserted} contact{result.inserted === 1 ? "" : "s"} imported
         </h2>
         <p className="mt-1 text-sm text-muted">
           {result.skipped > 0
             ? `${result.skipped} row${result.skipped === 1 ? " was" : "s were"} skipped because the number was added to the database in the meantime.`
-            : "Everything went in cleanly. Time to start calling!"}
+            : "All rows were imported."}
         </p>
         <div className="mt-6 flex justify-center gap-2">
           <Link href="/contacts" className={buttonClass("primary")}>
@@ -184,8 +182,8 @@ export function ImportWizard() {
             tabIndex={0}
             aria-label="Upload a CSV or Excel file"
             className={cn(
-              "flex min-h-72 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed bg-white p-8 text-center transition-all",
-              drag ? "border-primary bg-soft" : "border-slate-200 hover:border-primary/50 hover:bg-slate-50/50",
+              "flex min-h-72 cursor-pointer flex-col items-center justify-center rounded-[14px] border-2 border-dashed bg-white p-8 text-center transition-all",
+              drag ? "border-primary bg-soft" : "border-line hover:border-primary/50 hover:bg-canvas/50",
             )}
           >
             {busy === "upload" ? (
@@ -195,12 +193,10 @@ export function ImportWizard() {
               </>
             ) : (
               <>
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-soft text-primary">
-                  <UploadCloud className="h-7 w-7" />
-                </div>
+                <UploadCloud className="h-7 w-7 text-faint" />
                 <p className="mt-4 text-[15px] font-semibold text-navy">Drag & drop your file here</p>
                 <p className="mt-1 text-sm text-muted">
-                  or <span className="font-medium text-primary">browse</span> — .xlsx or .csv, up to 5 MB / 5,000 rows
+                  or <span className="font-medium text-primary">browse</span> · .xlsx or .csv, up to 5 MB / 5,000 rows
                 </p>
               </>
             )}
@@ -216,7 +212,7 @@ export function ImportWizard() {
             />
           </div>
           {error ? (
-            <div role="alert" className="mt-4 flex gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+            <div role="alert" className="mt-4 flex gap-3 rounded-xl border border-danger/20 bg-danger-soft p-4 text-sm text-danger">
               <XCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -228,9 +224,9 @@ export function ImportWizard() {
             <FileSpreadsheet className="h-5 w-5 text-primary" />
             <h2 className="text-[15px] font-semibold text-navy">How to prepare your Excel file</h2>
           </div>
-          <p className="mt-2 text-[13px] text-slate-600">Your file must contain exactly these column headers in the first row:</p>
+          <p className="mt-2 text-[13px] text-muted">Your file must contain exactly these column headers in the first row:</p>
           <div className="mt-3 overflow-hidden rounded-xl border border-line text-[13px]">
-            <div className="grid grid-cols-3 bg-navy font-semibold text-white">
+            <div className="grid grid-cols-3 border-b border-line bg-canvas font-medium text-muted">
               {["Company Name", "Person Name", "Number"].map((h) => (
                 <div key={h} className="px-3 py-2">
                   {h}
@@ -242,7 +238,7 @@ export function ImportWizard() {
               ["Reliance Industries", "Amit Verma", "9876543211"],
               ["Hindustan Unilever", "Priya Singh", "9876543212"],
             ].map((r) => (
-              <div key={r[2]} className="grid grid-cols-3 border-t border-line text-slate-600">
+              <div key={r[2]} className="grid grid-cols-3 border-t border-line text-muted">
                 {r.map((c) => (
                   <div key={c} className="truncate px-3 py-2">
                     {c}
@@ -251,7 +247,7 @@ export function ImportWizard() {
               </div>
             ))}
           </div>
-          <ol className="mt-4 list-decimal space-y-1.5 pl-5 text-[13px] text-slate-600 marker:text-slate-400">
+          <ol className="mt-4 list-decimal space-y-1.5 pl-5 text-[13px] text-muted marker:text-faint">
             <li>Keep the column names in the first row.</li>
             <li>Do not merge cells.</li>
             <li>Keep one contact per row.</li>
@@ -260,7 +256,7 @@ export function ImportWizard() {
             <li>Upload the file and preview the contacts.</li>
             <li>Confirm import.</li>
           </ol>
-          <div className="mt-4 rounded-xl bg-soft p-3 text-xs leading-relaxed text-slate-600">
+          <div className="mt-4 rounded-xl bg-soft p-3 text-xs leading-relaxed text-muted">
             <strong className="text-navy">Tip:</strong> 10-digit Indian mobile numbers are saved as +91 automatically. Leading zeros and
             international prefixes are preserved. Numbers already in the team database are flagged as duplicates and never overwritten.
           </div>
@@ -299,7 +295,7 @@ export function ImportWizard() {
 
       <Card>
         <div className="flex flex-col gap-3 border-b border-line p-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex gap-1 overflow-x-auto" role="tablist">
+          <div className="no-scrollbar inline-flex max-w-full overflow-x-auto rounded-full bg-line/60 p-1" role="tablist">
             {(
               [
                 ["all", "All", analysis.rows.length],
@@ -314,11 +310,11 @@ export function ImportWizard() {
                 aria-selected={tab === k}
                 onClick={() => setTab(k)}
                 className={cn(
-                  "shrink-0 rounded-lg px-3 py-1.5 text-[13px] font-medium",
-                  tab === k ? "bg-navy text-white" : "text-slate-600 hover:bg-slate-100",
+                  "shrink-0 rounded-full px-3.5 py-1.5 text-[13px] whitespace-nowrap transition-colors",
+                  tab === k ? "bg-white font-semibold text-navy shadow-[0_1px_2px_rgba(16,24,40,0.08)]" : "text-muted hover:text-navy",
                 )}
               >
-                {l} <span className="ml-1 opacity-70 tabular-nums">{n}</span>
+                {l} <span className="ml-1 text-[11px] text-faint tabular">{n}</span>
               </button>
             ))}
           </div>
@@ -330,7 +326,7 @@ export function ImportWizard() {
         </div>
         <div className="max-h-[460px] overflow-auto">
           <table className="w-full text-left text-[13px]">
-            <thead className="sticky top-0 bg-slate-50 text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
+            <thead className="sticky top-0 bg-canvas text-[11px] font-semibold tracking-wide text-muted uppercase">
               <tr>
                 <th className="px-4 py-2.5">Row</th>
                 <th className="px-3 py-2.5">Company Name</th>
@@ -341,25 +337,25 @@ export function ImportWizard() {
             </thead>
             <tbody className="divide-y divide-line">
               {shown.map((r) => (
-                <tr key={r.row} className={cn(r.status === "invalid" && "bg-red-50/40", r.status.startsWith("duplicate") && "bg-amber-50/40")}>
-                  <td className="px-4 py-2 text-slate-400 tabular-nums">{r.row}</td>
-                  <td className="max-w-56 truncate px-3 py-2 font-medium text-navy">{r.company_name || <em className="text-red-500">empty</em>}</td>
-                  <td className="max-w-44 truncate px-3 py-2 text-slate-600">{r.person_name || "—"}</td>
-                  <td className="px-3 py-2 text-slate-700 tabular-nums">
-                    {r.phone_number || <em className="text-red-500">empty</em>}
-                    {r.normalized && r.normalized !== r.phone_number ? <span className="ml-1.5 text-xs text-slate-400">→ {r.normalized}</span> : null}
+                <tr key={r.row} className={cn(r.status === "invalid" && "bg-danger-soft/40", r.status.startsWith("duplicate") && "bg-brand-soft/40")}>
+                  <td className="px-4 py-2 text-faint tabular-nums">{r.row}</td>
+                  <td className="max-w-56 truncate px-3 py-2 font-medium text-navy">{r.company_name || <em className="text-danger">empty</em>}</td>
+                  <td className="max-w-44 truncate px-3 py-2 text-muted">{r.person_name || "—"}</td>
+                  <td className="px-3 py-2 text-muted tabular-nums">
+                    {r.phone_number || <em className="text-danger">empty</em>}
+                    {r.normalized && r.normalized !== r.phone_number ? <span className="ml-1.5 text-xs text-faint">→ {r.normalized}</span> : null}
                   </td>
                   <td className="px-3 py-2">
                     {r.status === "valid" ? (
-                      <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
+                      <span className="inline-flex items-center gap-1 text-xs font-medium text-success">
                         <CheckCircle2 className="h-3.5 w-3.5" /> Ready
                       </span>
                     ) : r.status === "invalid" ? (
-                      <span className="inline-flex items-start gap-1 text-xs font-medium text-red-700">
+                      <span className="inline-flex items-start gap-1 text-xs font-medium text-danger">
                         <XCircle className="mt-px h-3.5 w-3.5 shrink-0" /> {r.errors.join("; ")}
                       </span>
                     ) : (
-                      <span className="inline-flex items-start gap-1 text-xs font-medium text-amber-800">
+                      <span className="inline-flex items-start gap-1 text-xs font-medium text-[#8a6100]">
                         <Copy className="mt-px h-3.5 w-3.5 shrink-0" /> {r.errors.join("; ")}
                       </span>
                     )}
@@ -383,16 +379,16 @@ export function ImportWizard() {
         </div>
       </Card>
 
-      <div className="flex flex-col-reverse gap-3 rounded-2xl border border-line bg-white p-4 shadow-card sm:flex-row sm:items-center sm:justify-between">
-        <p className="flex items-start gap-2 text-[13px] text-slate-600">
+      <div className="flex flex-col-reverse gap-3 rounded-[14px] border border-line bg-white p-4  sm:flex-row sm:items-center sm:justify-between">
+        <p className="flex items-start gap-2 text-[13px] text-muted">
           {analysis.invalid + analysis.duplicates > 0 ? (
             <>
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#8a6100]" />
               {analysis.invalid + analysis.duplicates} row(s) will not be imported. Download the error report to fix and re-upload them.
             </>
           ) : (
             <>
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" /> All rows look good.
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" /> All rows look good.
             </>
           )}
         </p>
@@ -410,12 +406,12 @@ export function ImportWizard() {
 }
 
 function Stat({ label, value, tone, hint, highlight }: { label: string; value: number; tone?: "emerald" | "red" | "amber" | "blue"; hint?: string; highlight?: boolean }) {
-  const tones = { emerald: "text-emerald-600", red: "text-red-600", amber: "text-amber-600", blue: "text-primary" };
+  const tones = { emerald: "text-success", red: "text-danger", amber: "text-[#8a6100]", blue: "text-primary" };
   return (
-    <div className={cn("rounded-2xl border bg-white p-4 shadow-card", highlight ? "border-primary/40 ring-2 ring-blue-50" : "border-line")}>
+    <div className={cn("rounded-[14px] border bg-white p-4 ", highlight ? "border-primary/40" : "border-line")}>
       <div className={cn("text-2xl font-semibold tabular-nums", tone ? tones[tone] : "text-navy")}>{value.toLocaleString("en-IN")}</div>
-      <div className="mt-0.5 text-xs font-medium text-slate-500">{label}</div>
-      {hint ? <div className="mt-1 text-[11px] text-slate-400">{hint}</div> : null}
+      <div className="mt-0.5 text-xs font-medium text-muted">{label}</div>
+      {hint ? <div className="mt-1 text-[11px] text-faint">{hint}</div> : null}
     </div>
   );
 }

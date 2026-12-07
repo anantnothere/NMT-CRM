@@ -13,12 +13,12 @@ export function StatusBadge({ status, className }: { status: SponsorshipStatus; 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap ring-1 ring-inset",
+        "inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[12px] font-medium whitespace-nowrap ring-1 ring-inset",
         m.badge,
         className,
       )}
     >
-      <StatusDot status={status} className="h-2 w-2" />
+      <StatusDot status={status} className="h-1.5 w-1.5" />
       {m.label}
     </span>
   );
@@ -41,16 +41,16 @@ export function StatusSelect({
         aria-label={`Status: ${STATUS_META[value].label}. Change status`}
         className="group inline-flex cursor-pointer items-center gap-1 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-60"
       >
-        <StatusBadge status={value} className="transition-shadow group-hover:shadow-sm" />
-        <ChevronDown className="h-3.5 w-3.5 text-slate-400 transition-colors group-hover:text-slate-600" />
+        <StatusBadge status={value} className="transition-shadow group-hover:ring-faint/50" />
+        <ChevronDown className="h-3.5 w-3.5 text-faint transition-colors group-hover:text-muted" />
       </DropdownTrigger>
       <DropdownContent align="start" className="w-60">
         {STATUSES.map((s) => (
           <DropdownItem key={s} onSelect={() => s !== value && onChange(s)} className="py-2">
-            <StatusDot status={s} className="!h-3 !w-3" />
+            <StatusDot status={s} className="!h-2 !w-2" />
             <div className="min-w-0 flex-1">
               <div className="font-medium text-navy">{STATUS_META[s].label}</div>
-              <div className="truncate text-[11px] text-slate-500">{STATUS_META[s].meaning}</div>
+              <div className="truncate text-[11px] text-faint">{STATUS_META[s].meaning}</div>
             </div>
             {s === value ? <Check className="!text-primary" /> : null}
           </DropdownItem>
@@ -62,12 +62,11 @@ export function StatusSelect({
 
 export function StatusLegend({ className }: { className?: string }) {
   return (
-    <div className={cn("flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-600", className)}>
+    <div className={cn("flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted", className)}>
       {STATUSES.map((s) => (
         <div key={s} className="flex items-center gap-1.5" title={STATUS_META[s].meaning}>
-          <StatusDot status={s} />
-          <span className="font-medium text-navy">{STATUS_META[s].colorName}</span>
-          <span className="text-slate-500">— {STATUS_META[s].label}</span>
+          <StatusDot status={s} className="h-2 w-2" />
+          <span className="text-navy">{STATUS_META[s].label}</span>
         </div>
       ))}
     </div>

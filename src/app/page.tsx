@@ -1,19 +1,14 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight, LogIn, ShieldCheck, UserPlus } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { AuthShell } from "@/components/auth/auth-shell";
+import { Card } from "@/components/ui/card";
 import { getSession } from "@/lib/auth";
 
 const options = [
-  {
-    href: "/register",
-    icon: UserPlus,
-    title: "Register as New Member",
-    description: "Create your account. An admin will approve it.",
-    primary: true,
-  },
-  { href: "/login", icon: LogIn, title: "Login as Team Member", description: "Approved members sign in here." },
-  { href: "/admin-login", icon: ShieldCheck, title: "Login as Admin", description: "Team management & analytics." },
+  { href: "/register", title: "Register as a new member", description: "Create an account. An admin approves it." },
+  { href: "/login", title: "Sign in as a team member", description: "For approved members." },
+  { href: "/admin-login", title: "Sign in as admin", description: "Team management and analytics." },
 ];
 
 export default async function Landing() {
@@ -21,40 +16,29 @@ export default async function Landing() {
   if (user) redirect(profile?.approval_status === "approved" ? "/dashboard" : "/pending");
 
   return (
-    <AuthShell quip="hello yellow hair gng 👋">
-      <h1 className="text-[28px] leading-tight font-semibold tracking-tight text-navy sm:text-[32px]">Hey, NMT Champ!</h1>
-      <p className="mt-2 text-[15px] text-muted">Your sponsorship journey starts here.</p>
-
-      <div className="mt-7 space-y-3">
-        {options.map(({ href, icon: Icon, title, description, primary }) => (
-          <Link
-            key={href}
-            href={href}
-            className={
-              "group flex min-h-[76px] items-center gap-4 rounded-2xl border p-4 transition-all duration-150 hover:-translate-y-px hover:shadow-card active:scale-[0.99] " +
-              (primary
-                ? "border-primary/30 bg-soft hover:border-primary/60"
-                : "border-line bg-white hover:border-slate-300")
-            }
-          >
-            <span
-              className={
-                "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl " +
-                (primary ? "bg-primary text-white" : "bg-slate-100 text-navy group-hover:bg-soft group-hover:text-primary")
-              }
+    <AuthShell note="hello yellow hair gng">
+      <Card className="overflow-hidden">
+        <div className="px-7 pt-7 pb-5">
+          <h1 className="text-xl font-semibold text-primary">Welcome to NMT</h1>
+          <p className="mt-1 text-[13px] text-muted">Choose how you want to continue.</p>
+        </div>
+        <nav className="border-t border-line">
+          {options.map(({ href, title, description }) => (
+            <Link
+              key={href}
+              href={href}
+              className="group flex min-h-[68px] items-center gap-4 border-b border-line px-7 py-3.5 transition-colors last:border-0 hover:bg-canvas"
             >
-              <Icon className="h-5 w-5" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-[15px] font-semibold text-navy">{title}</span>
-              <span className="block text-[13px] text-muted">{description}</span>
-            </span>
-            <ArrowRight className="h-4 w-4 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
-          </Link>
-        ))}
-      </div>
-
-      <p className="mt-8 text-center text-xs text-slate-400">NITT Fest Marketing Team · Internal use only</p>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[14px] font-medium text-navy">{title}</span>
+                <span className="block text-[12px] text-faint">{description}</span>
+              </span>
+              <ChevronRight className="h-4 w-4 text-faint transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          ))}
+        </nav>
+      </Card>
+      <p className="mt-6 text-center text-xs text-faint">NITT Fest Marketing Team · Internal use only</p>
     </AuthShell>
   );
 }

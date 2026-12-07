@@ -21,7 +21,7 @@ export default async function SettingsPage() {
         <CardHeader title="Profile" />
         <div className="space-y-5 px-5 pb-5">
           <NameForm name={profile.full_name} />
-          <dl className="grid gap-4 rounded-xl bg-slate-50 p-4 text-sm sm:grid-cols-3">
+          <dl className="grid gap-4 rounded-xl bg-canvas p-4 text-sm sm:grid-cols-3">
             <div>
               <dt className="text-xs text-muted">Email</dt>
               <dd className="mt-0.5 truncate font-medium text-navy">{profile.email}</dd>

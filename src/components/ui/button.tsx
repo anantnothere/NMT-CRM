@@ -6,16 +6,16 @@ type Variant = "primary" | "secondary" | "ghost" | "danger" | "outline" | "soft"
 type Size = "sm" | "md" | "lg" | "icon" | "icon-sm";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-primary text-white hover:bg-primary-hover shadow-sm shadow-blue-600/20",
-  secondary: "bg-navy text-white hover:bg-[#1c2c50]",
-  outline: "border border-line bg-white text-navy hover:bg-slate-50 hover:border-slate-300",
-  ghost: "text-slate-600 hover:bg-slate-100 hover:text-navy",
-  soft: "bg-soft text-primary hover:bg-blue-100",
-  danger: "bg-red-600 text-white hover:bg-red-700",
+  primary: "bg-brand text-navy hover:bg-brand-hover",
+  secondary: "bg-primary text-white hover:bg-primary-hover",
+  outline: "border border-line bg-white text-navy hover:bg-canvas",
+  ghost: "text-muted hover:bg-canvas hover:text-navy",
+  soft: "bg-soft text-primary hover:bg-soft/70",
+  danger: "bg-danger text-white hover:bg-danger/90",
 };
 const sizes: Record<Size, string> = {
   sm: "h-8 px-3 text-[13px] gap-1.5",
-  md: "h-10 sm:h-9.5 px-4 text-sm gap-2",
+  md: "h-10 sm:h-9 px-4 text-sm gap-2",
   lg: "h-11 px-5 text-[15px] gap-2",
   icon: "h-9 w-9",
   "icon-sm": "h-8 w-8",
@@ -36,14 +36,14 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
       ref={ref}
       disabled={disabled || loading}
       className={cn(
-        "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[10px] font-medium whitespace-nowrap transition-colors duration-150 disabled:pointer-events-none disabled:opacity-55",
+        "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-lg font-medium whitespace-nowrap transition-colors duration-150 disabled:pointer-events-none disabled:opacity-55",
         variants[variant],
         sizes[size],
         className,
       )}
       {...props}
     >
-      {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}
+      {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden /> : null}
       {children}
     </button>
   );
@@ -51,7 +51,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", className?: string) {
   return cn(
-    "inline-flex shrink-0 items-center justify-center rounded-[10px] font-medium whitespace-nowrap transition-colors duration-150",
+    "inline-flex shrink-0 items-center justify-center rounded-lg font-medium whitespace-nowrap transition-colors duration-150",
     variants[variant],
     sizes[size],
     className,

@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import * as D from "@radix-ui/react-dialog";
@@ -15,15 +14,14 @@ import {
   Home,
   LayoutDashboard,
   LogOut,
-  Plus,
+  PlusCircle,
   Search,
   Settings,
-  Trophy,
   Upload,
   Users,
   UsersRound,
 } from "lucide-react";
-import { Logo, LogoMark } from "@/components/brand/logo";
+import { Logo } from "@/components/brand/logo";
 import { ContactFormDialog } from "@/components/contacts/dialogs";
 import { DropdownContent, DropdownItem, DropdownMenu, DropdownSeparator, DropdownTrigger } from "@/components/ui/dropdown";
 import { signOutAction } from "@/app/actions/auth";
@@ -66,7 +64,7 @@ export function AppShell({
         { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
         { href: "/contacts", label: "Contacts", icon: UsersRound },
         { href: "/follow-ups", label: "Follow-ups", icon: CalendarClock, badge: dueCount },
-        { href: "/performance", label: "My Performance", icon: Trophy },
+        { href: "/performance", label: "My Performance", icon: BarChart3 },
         { href: "/settings", label: "Settings", icon: Settings },
       ];
 
@@ -84,13 +82,14 @@ export function AppShell({
   return (
     <div className="min-h-dvh">
       {/* ---------------- Desktop sidebar ---------------- */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-line bg-white lg:flex">
-        <div className="flex h-16 items-center px-5">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-line bg-white lg:flex">
+        <div className="px-5 pt-6 pb-5">
           <Link href="/dashboard" aria-label="NMT home">
-            <Logo />
+            <Logo compact />
           </Link>
         </div>
-        <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 py-3" aria-label="Main">
+        <div className="mb-1 px-6 text-[11px] font-medium text-faint">{isAdmin ? "Admin" : "Team workspace"}</div>
+        <nav className="flex-1 space-y-px overflow-y-auto px-3 pb-4" aria-label="Main">
           {nav.map(({ href, label, icon: Icon, badge }) => {
             const active = isActive(pathname, href);
             return (
@@ -99,18 +98,17 @@ export function AppShell({
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "group relative flex items-center gap-3 rounded-[10px] px-3 py-2 text-[13.5px] font-medium transition-colors",
-                  active ? "bg-soft text-primary" : "text-slate-600 hover:bg-slate-50 hover:text-navy",
+                  "relative flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] transition-colors",
+                  active ? "bg-soft/70 font-semibold text-primary" : "text-muted hover:bg-canvas hover:text-navy",
                 )}
               >
-                {active ? <span className="absolute top-2 bottom-2 -left-3 w-1 rounded-r-full bg-primary" /> : null}
-                <Icon className={cn("h-[18px] w-[18px]", active ? "text-primary" : "text-slate-400 group-hover:text-slate-600")} />
-                <span className="flex-1">{label}</span>
+                {active ? <span aria-hidden className="absolute top-1.5 bottom-1.5 -left-3 w-[3px] rounded-r-full bg-brand" /> : null}
+                <Icon className={cn("h-[17px] w-[17px]", active ? "text-primary" : "text-faint")} />
+                <span className="flex-1 truncate">{label}</span>
                 {badge ? (
                   <span
                     className={cn(
-                      "min-w-5 rounded-full px-1.5 py-0.5 text-center text-[11px] leading-none font-semibold",
-                      active ? "bg-primary text-white" : "bg-blue-100 text-primary",
+                      "min-w-5 rounded-full bg-canvas px-1.5 py-0.5 text-center text-[11px] leading-none font-medium tabular text-muted ring-1 ring-line",
                     )}
                   >
                     {badge > 99 ? "99+" : badge}
@@ -121,23 +119,16 @@ export function AppShell({
           })}
         </nav>
 
-        <div className="mx-3 mb-3 flex items-center gap-3 overflow-hidden rounded-2xl border border-blue-100 bg-soft p-3">
-          <Image src="/brand/nmt-head.png" alt="" width={40} height={40} className="shrink-0" />
-          <p className="text-[12px] leading-snug text-slate-600">
-            <span className="font-semibold text-navy">Pro tip, gng:</span> press{" "}
-            <kbd className="rounded border border-blue-200 bg-white px-1 text-[10px] font-semibold">⌘K</kbd> to search anything.
-          </p>
-        </div>
 
-        <div className="border-t border-line p-3">
-          <div className="flex items-center gap-3 rounded-xl px-2 py-2">
+        <div className="border-t border-line px-2 py-2">
+          <div className="flex items-center gap-3 px-3 py-2">
             <Avatar name={user.name} />
             <div className="min-w-0 flex-1">
-              <div className="truncate text-[13px] font-semibold text-navy">{user.name}</div>
-              <div className="truncate text-[11.5px] text-muted">{isAdmin ? "Admin" : "Team member"}</div>
+              <div className="truncate text-[13px] font-medium text-navy">{user.name}</div>
+              <div className="truncate text-[11px] text-faint">{isAdmin ? "Admin" : "Team member"}</div>
             </div>
             <form action={signOutAction}>
-              <button type="submit" className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-navy" aria-label="Sign out" title="Sign out">
+              <button type="submit" className="rounded-md p-1.5 text-faint transition-colors hover:bg-canvas hover:text-navy" aria-label="Sign out" title="Sign out">
                 <LogOut className="h-4 w-4" />
               </button>
             </form>
@@ -145,20 +136,14 @@ export function AppShell({
         </div>
       </aside>
 
-      <div className="lg:pl-64">
+      <div className="lg:pl-60">
         {/* ---------------- Top bar ---------------- */}
-        <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-line bg-white/85 px-4 backdrop-blur-md sm:h-16 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-line bg-white/90 px-4 backdrop-blur sm:px-6 lg:px-10">
           <Link href="/dashboard" className="lg:hidden" aria-label="NMT home">
-            <LogoMark size={34} />
+            <Logo compact size={28} />
           </Link>
           <GlobalSearch isAdmin={isAdmin} />
           <div className="ml-auto flex items-center gap-2">
-            <Link
-              href="/contacts/import"
-              className="hidden h-9 items-center gap-1.5 rounded-[10px] px-3 text-[13px] font-medium text-slate-600 hover:bg-slate-100 hover:text-navy md:inline-flex"
-            >
-              <Upload className="h-4 w-4" /> Import
-            </Link>
             <DropdownMenu>
               <DropdownTrigger className="rounded-full ring-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden" aria-label="Account menu">
                 <Avatar name={user.name} small />
@@ -182,35 +167,34 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1400px] px-4 pt-5 pb-28 sm:px-6 lg:px-8 lg:py-8">{children}</main>
+        <main className="mx-auto w-full max-w-[1280px] px-4 pt-6 pb-28 sm:px-6 lg:px-10 lg:py-9">{children}</main>
       </div>
 
       {/* ---------------- Mobile bottom tab bar ---------------- */}
       <nav
         aria-label="Main"
-        className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/90 backdrop-blur-xl lg:hidden"
+        className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 backdrop-blur lg:hidden"
       >
-        <div className="mx-auto grid h-16 max-w-md grid-cols-5 items-center px-2">
+        <div className="mx-auto grid max-w-md grid-cols-5">
           <TabLink href="/dashboard" label="Home" icon={Home} active={isActive(pathname, "/dashboard")} />
           <TabLink href="/contacts" label="Contacts" icon={UsersRound} active={isActive(pathname, "/contacts")} />
-          <div className="flex justify-center">
-            <button
-              onClick={() => setAdding(true)}
-              aria-label="Add contact"
-              className="-mt-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-white shadow-lg shadow-blue-600/35 ring-4 ring-white transition-transform active:scale-95"
-            >
-              <Plus className="h-6 w-6" strokeWidth={2.5} />
-            </button>
-          </div>
+          <button onClick={() => setAdding(true)} aria-label="Add contact" className={tabClass(false)}>
+            <span className={pillClass(false)}>
+              <PlusCircle className="h-[19px] w-[19px]" />
+            </span>
+            Add
+          </button>
           <TabLink href="/follow-ups" label="Follow-ups" icon={CalendarClock} active={isActive(pathname, "/follow-ups")} badge={dueCount} />
           <button
             onClick={() => setMoreOpen(true)}
-            className={cn("relative flex flex-col items-center gap-0.5 py-1 text-[10.5px] font-medium", moreActive ? "text-primary" : "text-slate-500")}
+            className={tabClass(moreActive)}
             aria-haspopup="dialog"
           >
-            <Grid2x2 className="h-[22px] w-[22px]" strokeWidth={moreActive ? 2.4 : 2} />
+            <span className={pillClass(moreActive)}>
+              <Grid2x2 className="h-[19px] w-[19px]" />
+            </span>
             More
-            {moreBadge ? <span className="absolute top-0 right-[calc(50%-18px)] h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-white" /> : null}
+            {moreBadge ? <span className="absolute top-2 right-[calc(50%-18px)] h-2 w-2 rounded-full bg-primary ring-2 ring-white" /> : null}
           </button>
         </div>
       </nav>
@@ -218,14 +202,14 @@ export function AppShell({
       {/* More sheet */}
       <D.Root open={moreOpen} onOpenChange={setMoreOpen}>
         <D.Portal>
-          <D.Overlay className="animate-overlay-in fixed inset-0 z-50 bg-navy/30 backdrop-blur-[2px] lg:hidden" />
-          <D.Content className="dialog-content pb-safe fixed inset-x-0 bottom-0 z-50 rounded-t-3xl bg-white shadow-pop focus:outline-none lg:hidden">
-            <div className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-slate-200" />
+          <D.Overlay className="animate-overlay-in fixed inset-0 z-50 bg-navy/40 lg:hidden" />
+          <D.Content className="dialog-content pb-safe fixed inset-x-0 bottom-0 z-50 rounded-t-2xl bg-white focus:outline-none lg:hidden">
+            <div className="mx-auto mt-2.5 h-1 w-9 rounded-full bg-line" />
             <div className="flex items-center gap-3 px-5 pt-4 pb-3">
               <Avatar name={user.name} />
               <div className="min-w-0 flex-1">
-                <D.Title className="truncate text-[15px] font-semibold text-navy">{user.name}</D.Title>
-                <D.Description className="truncate text-xs text-muted">
+                <D.Title className="truncate text-[14px] font-semibold text-navy">{user.name}</D.Title>
+                <D.Description className="truncate text-xs text-faint">
                   {isAdmin ? "Admin" : "Team member"} · {user.email}
                 </D.Description>
               </div>
@@ -236,24 +220,24 @@ export function AppShell({
                   key={href}
                   href={href}
                   className={cn(
-                    "flex min-h-12 items-center gap-3 rounded-xl px-3 text-[15px] font-medium",
-                    isActive(pathname, href) ? "bg-soft text-primary" : "text-navy active:bg-slate-100",
+                    "flex min-h-12 items-center gap-3 rounded-lg px-3 text-[14px]",
+                    isActive(pathname, href) ? "bg-soft/70 font-semibold text-primary" : "text-navy active:bg-canvas",
                   )}
                 >
-                  <Icon className="h-5 w-5 text-slate-400" />
+                  <Icon className="h-[18px] w-[18px] text-faint" />
                   <span className="flex-1">{label}</span>
-                  {badge ? <span className="rounded-full bg-red-500 px-2 py-0.5 text-[11px] font-semibold text-white">{badge}</span> : null}
-                  <ChevronRight className="h-4 w-4 text-slate-300" />
+                  {badge ? <span className="rounded-full bg-canvas px-2 py-0.5 text-[11px] font-medium text-muted ring-1 ring-line">{badge}</span> : null}
+                  <ChevronRight className="h-4 w-4 text-faint" />
                 </Link>
               ))}
-              <Link href="/contacts/import" className="flex min-h-12 items-center gap-3 rounded-xl px-3 text-[15px] font-medium text-navy active:bg-slate-100">
-                <Upload className="h-5 w-5 text-slate-400" />
+              <Link href="/contacts/import" className="flex min-h-12 items-center gap-3 rounded-lg px-3 text-[14px] text-navy active:bg-canvas">
+                <Upload className="h-[18px] w-[18px] text-faint" />
                 <span className="flex-1">Import contacts</span>
-                <ChevronRight className="h-4 w-4 text-slate-300" />
+                <ChevronRight className="h-4 w-4 text-faint" />
               </Link>
               <form action={signOutAction} className="mt-1 border-t border-line pt-1">
-                <button type="submit" className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-[15px] font-medium text-red-600 active:bg-red-50">
-                  <LogOut className="h-5 w-5" /> Sign out
+                <button type="submit" className="flex min-h-12 w-full items-center gap-3 rounded-lg px-3 text-[14px] text-muted active:bg-canvas">
+                  <LogOut className="h-[18px] w-[18px] text-faint" /> Sign out
                 </button>
               </form>
             </div>
@@ -270,13 +254,20 @@ function Avatar({ name, small }: { name: string; small?: boolean }) {
   return (
     <span
       className={cn(
-        "flex shrink-0 items-center justify-center rounded-full bg-navy font-semibold text-white",
-        small ? "h-8 w-8 text-[11px]" : "h-9 w-9 text-xs",
+        "flex shrink-0 items-center justify-center rounded-full bg-primary font-semibold text-white",
+        small ? "h-8 w-8 text-[11px]" : "h-8 w-8 text-[12px]",
       )}
     >
       {initials(name)}
     </span>
   );
+}
+
+function tabClass(active: boolean) {
+  return cn("relative flex flex-col items-center gap-1 py-2.5 text-[11px]", active ? "font-semibold text-primary" : "text-faint");
+}
+function pillClass(active: boolean) {
+  return cn("grid h-7 w-12 place-items-center rounded-full transition-colors", active && "bg-brand-soft");
 }
 
 function TabLink({
@@ -288,20 +279,18 @@ function TabLink({
 }: {
   href: string;
   label: string;
-  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
+  icon: React.ComponentType<{ className?: string }>;
   active: boolean;
   badge?: number;
 }) {
   return (
-    <Link
-      href={href}
-      aria-current={active ? "page" : undefined}
-      className={cn("relative flex flex-col items-center gap-0.5 py-1 text-[10.5px] font-medium transition-colors", active ? "text-primary" : "text-slate-500")}
-    >
-      <Icon className="h-[22px] w-[22px]" strokeWidth={active ? 2.4 : 2} />
+    <Link href={href} aria-current={active ? "page" : undefined} className={tabClass(active)}>
+      <span className={pillClass(active)}>
+        <Icon className="h-[19px] w-[19px]" />
+      </span>
       {label}
       {badge ? (
-        <span className="absolute -top-0.5 left-[calc(50%+4px)] min-w-4 rounded-full bg-red-500 px-1 text-center text-[10px] leading-4 font-semibold text-white ring-2 ring-white">
+        <span className="absolute top-1.5 left-[calc(50%+8px)] min-w-4 rounded-full bg-primary px-1 text-center text-[10px] leading-4 font-semibold text-white ring-2 ring-white">
           {badge > 9 ? "9+" : badge}
         </span>
       ) : null}
@@ -337,7 +326,7 @@ function GlobalSearch({ isAdmin }: { isAdmin: boolean }) {
         ref.current?.blur();
       }}
     >
-      <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+      <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-faint" />
       <input
         ref={ref}
         value={value}
@@ -345,9 +334,9 @@ function GlobalSearch({ isAdmin }: { isAdmin: boolean }) {
         enterKeyHint="search"
         placeholder={isAdmin ? "Search all contacts…" : "Search contacts…"}
         aria-label="Search contacts"
-        className="h-9.5 w-full rounded-[10px] border border-transparent bg-slate-100/80 pr-3 pl-9 text-[16px] text-navy placeholder:text-slate-400 transition-colors focus:border-primary focus:bg-white focus:ring-4 focus:ring-blue-100 focus:outline-none sm:pr-12 sm:text-sm"
+        className="h-9 w-full rounded-lg border border-line bg-canvas pr-3 pl-9 text-[16px] text-navy placeholder:text-faint transition-colors focus:border-primary/40 focus:bg-white focus:outline-none sm:pr-12 sm:text-[13px]"
       />
-      <kbd className="pointer-events-none absolute top-1/2 right-2.5 hidden -translate-y-1/2 rounded-md border border-line bg-white px-1.5 py-0.5 text-[10px] font-medium text-slate-400 sm:block">
+      <kbd className="pointer-events-none absolute top-1/2 right-2.5 hidden -translate-y-1/2 rounded border border-line bg-white px-1.5 py-0.5 text-[10px] font-medium text-faint sm:block">
         ⌘K
       </kbd>
     </form>

@@ -25,7 +25,7 @@ export function MemberActions({ id, name, status, isSelf, compact }: { id: strin
       const res = await setMemberStatusAction(id, target);
       if (!res.ok) return void toast.error(res.error);
       toast.success(
-        target === "approved" ? (status === "pending" ? `${name} approved — welcome to NMT!` : `${name} reactivated`) : target === "rejected" ? `${name}'s registration rejected` : `${name} suspended`,
+        target === "approved" ? (status === "pending" ? `${name} approved` : `${name} reactivated`) : target === "rejected" ? `${name}'s registration rejected` : `${name} suspended`,
       );
       setConfirm(null);
       router.refresh();
@@ -64,7 +64,7 @@ export function MemberActions({ id, name, status, isSelf, compact }: { id: strin
       ) : null}
       {compact ? (
         <DropdownMenu>
-          <DropdownTrigger className="rounded-lg p-2 text-slate-400 outline-none hover:bg-slate-100 hover:text-navy" aria-label={`More actions for ${name}`}>
+          <DropdownTrigger className="rounded-lg p-2 text-faint outline-none hover:bg-canvas hover:text-navy" aria-label={`More actions for ${name}`}>
             <MoreHorizontal className="h-4 w-4" />
           </DropdownTrigger>
           <DropdownContent>

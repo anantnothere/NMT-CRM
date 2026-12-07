@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Upload } from "lucide-react";
 import { Card, CardHeader } from "@/components/ui/card";
 import { buttonClass } from "@/components/ui/button";
 import { AddContactButton } from "@/components/contacts/contacts-table";
@@ -26,20 +25,17 @@ export default async function DashboardPage() {
   const firstName = profile.full_name.split(" ")[0];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-[22px] font-semibold tracking-tight text-navy sm:text-2xl">
-            {greeting()}, {firstName} 👋
+          <h1 className="text-[22px] font-bold tracking-tight text-navy sm:text-[26px]">
+            {greeting()}, {firstName}
           </h1>
-          <p className="mt-1 text-sm text-muted">
-            Welcome to NMT. Let&apos;s get those sponsorships!
-            {isAdmin ? <span className="ml-1 text-slate-400">Showing consolidated team statistics.</span> : null}
-          </p>
+          <p className="mt-1 text-sm text-muted">{isAdmin ? "Team-wide sponsorship overview." : "Your sponsorship overview."}</p>
         </div>
         <div className="hidden gap-2 lg:flex">
           <Link href="/contacts/import" className={buttonClass("outline")}>
-            <Upload className="h-4 w-4" /> Import
+            Import
           </Link>
           <AddContactButton />
         </div>
@@ -48,8 +44,8 @@ export default async function DashboardPage() {
       <KpiCards stats={stats} href={isAdmin ? "/admin/database" : "/contacts"} />
       <FollowUpHighlights stats={followStats} />
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        <div className="space-y-6">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <div className="space-y-5">
           <Card>
             <CardHeader title="Sponsorship pipeline" description={isAdmin ? "Across the whole team" : "From first call to confirmed sponsor"} />
             <div className="px-5 pb-5">
@@ -57,7 +53,7 @@ export default async function DashboardPage() {
             </div>
           </Card>
           <Card>
-            <CardHeader title="Status distribution" description="How every contact is colour-coded right now" />
+            <CardHeader title="Status distribution" description="Contacts by current status" />
             <div className="px-3 pb-2">
               <StatusDistributionChart counts={stats} />
             </div>

@@ -26,8 +26,8 @@ export function DropdownItem({ className, danger, ...props }: DM.DropdownMenuIte
   return (
     <DM.Item
       className={cn(
-        "flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] text-slate-700 outline-none select-none data-[highlighted]:bg-slate-100 data-[highlighted]:text-navy [&_svg]:h-4 [&_svg]:w-4 [&_svg]:text-slate-400",
-        danger && "text-red-600 data-[highlighted]:bg-red-50 data-[highlighted]:text-red-700 [&_svg]:text-red-400",
+        "flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] text-muted outline-none select-none data-[highlighted]:bg-canvas data-[highlighted]:text-navy [&_svg]:h-4 [&_svg]:w-4 [&_svg]:text-faint",
+        danger && "text-danger data-[highlighted]:bg-danger-soft data-[highlighted]:text-danger [&_svg]:text-danger/70",
         className,
       )}
       {...props}
@@ -40,5 +40,5 @@ export function DropdownSeparator() {
 }
 
 export function DropdownLabel({ children }: { children: React.ReactNode }) {
-  return <DM.Label className="px-2.5 pt-1.5 pb-1 text-[11px] font-medium tracking-wide text-slate-400 uppercase">{children}</DM.Label>;
+  return <DM.Label className="px-2.5 pt-1.5 pb-1 text-[11px] font-medium tracking-wide text-faint uppercase">{children}</DM.Label>;
 }

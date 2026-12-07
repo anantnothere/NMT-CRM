@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { Card } from "@/components/ui/card";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { BackLink, LoginForm } from "@/components/auth/forms";
 import { firstParam } from "@/lib/utils";
@@ -11,12 +12,13 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const next = firstParam(sp.next);
   const err = firstParam(sp.error);
   return (
-    <AuthShell quip="welcome back gng, those calls won’t dial themselves 📞">
+    <AuthShell>
       <BackLink />
-      <h1 className="text-2xl font-semibold tracking-tight text-navy">Welcome back, Champ</h1>
-      <p className="mt-1.5 mb-7 text-sm text-muted">Sign in to your NMT team account.</p>
+      <Card className="p-7">
+      <h1 className="text-xl font-semibold text-primary">Sign in</h1>
+      <p className="mt-1 mb-6 text-[13px] text-muted">Sign in to your NMT team account.</p>
       <LoginForm mode="member" next={next} notice={err === "link" ? "That link is invalid or has expired." : undefined} />
-      <p className="mt-6 text-center text-sm text-muted">
+      <p className="mt-6 text-center text-[13px] text-muted">
         New to the team?{" "}
         <Link href="/register" className="font-medium text-primary hover:underline">
           Register as a member
@@ -27,6 +29,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
           Admin login
         </Link>
       </p>
+      </Card>
     </AuthShell>
   );
 }

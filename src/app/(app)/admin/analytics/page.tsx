@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Clock3, Medal, ShieldCheck, Sparkles, ThumbsDown, Trophy, UserCheck, Users, UsersRound } from "lucide-react";
 import { Card, CardHeader, EmptyState, PageHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,43 +32,36 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/admin/
   const leaders = (leaderRange ?? leaderAll).filter((m) => m.approval_status === "approved" || m.total_contacts > 0);
 
   const overview = [
-    { label: "Registered members", value: leaderAll.length, icon: Users, tone: "bg-soft text-primary" },
-    { label: "Pending registrations", value: leaderAll.filter((m) => m.approval_status === "pending").length, icon: Clock3, tone: "bg-amber-50 text-amber-600", href: "/admin/members?status=pending" },
-    { label: "Active members", value: leaderAll.filter((m) => m.approval_status === "approved").length, icon: UserCheck, tone: "bg-emerald-50 text-emerald-600" },
-    { label: "Total contacts", value: stats.total, icon: UsersRound, tone: "bg-slate-100 text-navy", href: "/admin/database" },
-    { label: "Rejected leads", value: stats.rejected, icon: ThumbsDown, tone: "bg-red-50 text-red-600", href: "/admin/database?status=rejected" },
-    { label: "Positive leads", value: stats.positive, icon: Sparkles, tone: "bg-emerald-50 text-emerald-600", href: "/admin/database?status=positive" },
-    { label: "Sponsored companies", value: stats.sponsored, icon: Trophy, tone: "bg-blue-600 text-white", href: "/admin/database?status=sponsored" },
+    { label: "Registered members", value: leaderAll.length },
+    { label: "Pending registrations", value: leaderAll.filter((m) => m.approval_status === "pending").length, href: "/admin/members?status=pending" },
+    { label: "Active members", value: leaderAll.filter((m) => m.approval_status === "approved").length },
+    { label: "Total contacts", value: stats.total, href: "/admin/database" },
+    { label: "Rejected leads", value: stats.rejected, href: "/admin/database?status=rejected" },
+    { label: "Positive leads", value: stats.positive, href: "/admin/database?status=positive" },
+    { label: "Sponsored companies", value: stats.sponsored, href: "/admin/database?status=sponsored" },
   ];
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title={
-          <span className="flex items-center gap-2">
-            Admin Control Centre <ShieldCheck className="h-5 w-5 text-primary" />
-          </span>
-        }
+        title="Admin control centre"
         description="Team-wide sponsorship performance at a glance."
       />
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-7">
-        {overview.map(({ label, value, icon: Icon, tone, href }) => {
+      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-4 xl:grid-cols-7">
+        {overview.map(({ label, value, href }) => {
           const body = (
             <>
-              <span className={cn("flex h-8 w-8 items-center justify-center rounded-lg", tone)}>
-                <Icon className="h-4 w-4" />
-              </span>
-              <div className="mt-3 text-2xl font-semibold text-navy tabular-nums">{value.toLocaleString("en-IN")}</div>
-              <div className="mt-0.5 text-[12.5px] font-medium text-slate-500">{label}</div>
+              <div className="truncate text-[12px] text-muted">{label}</div>
+              <div className="mt-1.5 text-[22px] leading-tight font-semibold tracking-tight text-navy tabular">{value.toLocaleString("en-IN")}</div>
             </>
           );
           return href ? (
-            <Link key={label} href={href} className="rounded-2xl border border-line bg-white p-4 shadow-card transition-colors hover:border-blue-200">
+            <Link key={label} href={href} className="bg-white px-5 py-4 transition-colors hover:bg-canvas">
               {body}
             </Link>
           ) : (
-            <div key={label} className="rounded-2xl border border-line bg-white p-4 shadow-card">
+            <div key={label} className="bg-white px-5 py-4">
               {body}
             </div>
           );
@@ -80,17 +72,17 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/admin/
         <CardHeader
           title={
             <span className="flex items-center gap-2">
-              <Medal className="h-4 w-4 text-primary" /> Team leaderboard
+              Team leaderboard
             </span>
           }
           description={from || to ? "Contacts added and calls logged in the selected date range" : "All time · ranked by sponsorships, then positive leads"}
           action={
             <form className="flex flex-wrap items-end gap-2" action="/admin/analytics">
-              <label className="text-[11px] font-medium text-slate-500">
+              <label className="text-[11px] font-medium text-muted">
                 From
                 <Input type="date" name="from" defaultValue={fromStr} className="mt-0.5 h-8 w-36 text-[13px]" />
               </label>
-              <label className="text-[11px] font-medium text-slate-500">
+              <label className="text-[11px] font-medium text-muted">
                 To
                 <Input type="date" name="to" defaultValue={toStr} className="mt-0.5 h-8 w-36 text-[13px]" />
               </label>
@@ -112,7 +104,7 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/admin/
           <div className="overflow-x-auto">
             <table className="w-full text-left text-[13.5px]">
               <thead>
-                <tr className="border-y border-line bg-slate-50/70 text-[11.5px] font-semibold tracking-wide text-slate-500 uppercase">
+                <tr className="border-y border-line bg-canvas/70 text-[11.5px] font-semibold tracking-wide text-muted uppercase">
                   <th className="w-12 py-2.5 pl-5">#</th>
                   <th className="px-3 py-2.5">Member</th>
                   <th className="px-3 py-2.5 text-right">Total contacts</th>
@@ -125,12 +117,12 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/admin/
               </thead>
               <tbody className="divide-y divide-line">
                 {leaders.map((m, i) => (
-                  <tr key={m.user_id} className="hover:bg-blue-50/30">
+                  <tr key={m.user_id} className="hover:bg-soft/30">
                     <td className="py-3 pl-5">
                       <span
                         className={cn(
                           "flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold",
-                          i === 0 ? "bg-amber-100 text-amber-700" : i === 1 ? "bg-slate-200 text-slate-700" : i === 2 ? "bg-orange-100 text-orange-700" : "text-slate-400",
+                          i < 3 ? "bg-canvas text-navy ring-1 ring-line" : "text-faint",
                         )}
                       >
                         {i + 1}
@@ -144,11 +136,11 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/admin/
                     <td className="px-3 py-3 text-right tabular-nums">{m.total_contacts}</td>
                     <td className="px-3 py-3 text-right tabular-nums">{m.contacted}</td>
                     <td className="px-3 py-3 text-right tabular-nums">{m.calls_logged}</td>
-                    <td className="px-3 py-3 text-right text-emerald-700 tabular-nums">{m.positive}</td>
-                    <td className="px-3 py-3 text-right font-semibold text-primary tabular-nums">{m.sponsored}</td>
+                    <td className="px-3 py-3 text-right text-navy tabular-nums">{m.positive}</td>
+                    <td className="px-3 py-3 text-right font-semibold text-navy tabular-nums">{m.sponsored}</td>
                     <td className="py-3 pr-5 pl-3 text-right">
                       <div className="flex items-center justify-end gap-2">
-                        <div className="hidden h-1.5 w-16 overflow-hidden rounded-full bg-slate-100 sm:block">
+                        <div className="hidden h-1.5 w-16 overflow-hidden rounded-full bg-canvas sm:block">
                           <div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(100, m.conversion)}%` }} />
                         </div>
                         <span className="w-12 font-medium text-navy tabular-nums">{m.conversion}%</span>
@@ -168,12 +160,12 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/admin/
           <div className="px-3 pb-2">
             <MemberBarChart data={leaders.map((m) => ({ name: m.full_name.split(" ")[0]!, positive: m.positive, sponsored: m.sponsored }))} />
           </div>
-          <div className="flex gap-4 border-t border-line px-5 py-3 text-xs text-slate-600">
+          <div className="flex gap-4 border-t border-line px-5 py-3 text-xs text-muted">
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm bg-blue-600" /> Sponsored
+              <span className="h-2.5 w-2.5 rounded-sm bg-primary" /> Sponsored
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm bg-emerald-500" /> Positive leads
+              <span className="h-2.5 w-2.5 rounded-sm bg-brand" /> Positive leads
             </span>
           </div>
         </Card>

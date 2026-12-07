@@ -60,23 +60,21 @@ export default async function ReportsPage() {
           <a
             key={type}
             href={`/api/export?type=${type}`}
-            className="group flex items-center gap-4 rounded-2xl border border-line bg-white p-4 shadow-card transition-all hover:-translate-y-px hover:border-blue-200"
+            className="group flex items-center gap-4 rounded-[14px] border border-line bg-white p-4 transition-colors hover:bg-canvas"
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-soft text-primary">
-              <Icon className="h-5 w-5" />
-            </span>
+            <Icon className="h-[18px] w-[18px] shrink-0 text-faint" />
             <span className="min-w-0 flex-1">
               <span className="block text-[14px] font-semibold text-navy">{title}</span>
               <span className="block text-[12.5px] text-muted">{description}</span>
             </span>
-            <Download className="h-4 w-4 text-slate-300 group-hover:text-primary" />
+            <Download className="h-4 w-4 text-faint group-hover:text-navy" />
           </a>
         ))}
         <Card className="p-4">
           <form action="/api/export" className="flex h-full flex-col justify-between gap-3">
             <input type="hidden" name="type" value="member" />
             <div className="flex items-center gap-2 text-[14px] font-semibold text-navy">
-              <User className="h-4 w-4 text-primary" /> Individual member contacts
+              <User className="h-4 w-4 text-faint" /> Individual member contacts
             </div>
             <div className="flex gap-2">
               <Select name="owner" required defaultValue="" aria-label="Member">
@@ -112,7 +110,7 @@ export default async function ReportsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-[13px]">
               <thead>
-                <tr className="border-y border-line bg-slate-50/70 text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
+                <tr className="border-y border-line bg-canvas/70 text-[11px] font-semibold tracking-wide text-muted uppercase">
                   <th className="py-2.5 pl-5">When</th>
                   <th className="px-3 py-2.5">Who</th>
                   <th className="py-2.5 pr-5 pl-3">Action</th>
@@ -121,9 +119,9 @@ export default async function ReportsPage() {
               <tbody className="divide-y divide-line">
                 {logs.map((a) => (
                   <tr key={a.id}>
-                    <td className="py-2.5 pl-5 whitespace-nowrap text-slate-500">{formatDateTime(a.created_at)}</td>
+                    <td className="py-2.5 pl-5 whitespace-nowrap text-muted">{formatDateTime(a.created_at)}</td>
                     <td className="px-3 py-2.5 font-medium whitespace-nowrap text-navy">{(a.actor_id && names[a.actor_id]) || "System"}</td>
-                    <td className="py-2.5 pr-5 pl-3 text-slate-600">{describeAudit(a, names)}</td>
+                    <td className="py-2.5 pr-5 pl-3 text-muted">{describeAudit(a, names)}</td>
                   </tr>
                 ))}
               </tbody>
